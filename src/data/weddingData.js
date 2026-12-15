@@ -152,6 +152,13 @@ export const families = {
  * buttons search Google Maps for the venue name + address.
  */
 export const venues = {
+  savvy: {
+    name: 'Savvy Swaraj Pragati',
+    address: 'Ahmedabad',
+    mapsUrl: 'https://maps.app.goo.gl/bGchSRq9N135qQ2Q9',
+    // The shared link is a dropped pin: directions go to its exact coordinates
+    directionsTo: '23.107247,72.549723',
+  },
   community: {
     name: 'Dr. Mukul Shah Community Hall',
     address: 'Near Prernatirth Derasar, Satellite, Ahmedabad',
@@ -193,7 +200,7 @@ export const events = [
     note: null,
     dressCode: null,
     photo: null,
-    venueId: 'community',
+    venueId: 'savvy',
   },
   {
     id: 'mameru',
@@ -270,7 +277,7 @@ export const events = [
     note: null,
     dressCode: null,
     photo: null,
-    venueId: 'acropolis',
+    venueId: 'savvy',
   },
   {
     id: 'hast-melap',
@@ -334,6 +341,28 @@ export const closing = {
 export const footer = {
   message: 'Thank you for being part of our story.',
   credit: 'Crafted with love for Supan & Moksha',
+};
+
+/**
+ * FAMILY PORTRAIT SECTIONS — shown after "Venues & Directions".
+ * `photo`: path under /public, e.g. 'images/family/mameru-family.jpg'. While null,
+ * a clearly-labelled "photo coming soon" frame is shown instead.
+ * `position`: optional focal point for cropping, e.g. '50% 40%'.
+ */
+export const mameru = {
+  eyebrow: 'Mameru',
+  familyName: 'Chandrakant Mohanlal Mehta Family',
+  lead: 'With love and gratitude to the family who bless us with the Mameru.',
+  photo: null,
+  position: null,
+};
+
+export const groomFamily = {
+  eyebrow: 'Our Family',
+  familyName: 'Hasmukhlal Ravchandlal Shah Family',
+  lead: null,
+  photo: null,
+  position: null,
 };
 
 export const navigation = [

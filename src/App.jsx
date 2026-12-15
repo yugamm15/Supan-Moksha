@@ -11,6 +11,8 @@ import FamilySection from './components/Family/FamilySection';
 import CelebrationTimeline from './components/Events/CelebrationTimeline';
 import PhotoGallery from './components/Gallery/PhotoGallery';
 import VenueSection from './components/Venue/VenueSection';
+import FamilyPortrait from './components/FamilyPortrait/FamilyPortrait';
+import { mameru, groomFamily } from './data/weddingData';
 import FinalInvitation from './components/Closing/FinalInvitation';
 import MusicPlayer from './components/Music/MusicPlayer';
 
@@ -67,6 +69,8 @@ export default function App() {
         <CelebrationTimeline />
         <PhotoGallery />
         <VenueSection />
+        <FamilyPortrait id="mameru" data={mameru} tone="blush" />
+        <FamilyPortrait id="our-family" data={groomFamily} tone="ivory" />
         <FinalInvitation />
       </main>
 

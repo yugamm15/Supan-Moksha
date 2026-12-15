@@ -2245,10 +2245,15 @@ h4 {
   background: var(--ivory-warm);
 }
 .venue__grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: clamp(16px, 2.4vw, 32px);
   perspective: 1400px;
+}
+.venue__grid > .venue-card {
+  flex: 1 1 300px;
+  max-width: 440px;
 }
 .venue-card {
   --venue-accent: var(--gold);
@@ -2784,4 +2789,33 @@ h4 {
   right: 22px;
   border: 6px solid transparent;
   border-top-color: var(--forest);
+}
+
+/* ── Family portrait sections (Mameru family, Shah family) ─── */
+.family-portrait--blush {
+  background: radial-gradient(80% 60% at 50% 40%, var(--blush-soft) 0%, var(--ivory-warm) 75%);
+}
+.family-portrait--ivory {
+  background: var(--ivory);
+}
+.family-portrait .section-heading__title {
+  overflow-wrap: anywhere;
+}
+.family-portrait__frame {
+  position: relative;
+  max-width: 760px;
+  margin: clamp(28px, 4vw, 48px) auto 0;
+  padding: clamp(12px, 1.8vw, 20px);
+  border-radius: var(--radius-lg);
+  background: var(--pearl);
+  box-shadow: var(--shadow-1), 0 0 0 1px rgba(199, 154, 69, 0.3) inset;
+}
+.family-portrait__frame .corner-ornament {
+  width: clamp(40px, 6vw, 72px);
+  z-index: 2;
+}
+.family-portrait__photo {
+  aspect-ratio: 4 / 3;
+  border-radius: calc(var(--radius-lg) - 6px);
+  box-shadow: 0 0 0 1px rgba(199, 154, 69, 0.45);
 }
