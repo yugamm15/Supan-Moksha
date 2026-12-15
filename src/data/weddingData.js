@@ -263,7 +263,7 @@ export const events = [
     id: 'jan-prasthan',
     theme: 'mehndi',
     art: 'baraat',
-    name: 'Jan Prasthan',
+    name: 'Jaan Prasthan',
     subtitle: 'The Baraat Sets Out',
     date: 'Tuesday, 26 January 2027',
     isoDate: '2027-01-26',

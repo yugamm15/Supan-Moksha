@@ -203,7 +203,7 @@ function MameruArt() {
   );
 }
 
-/** Jan Prasthan — the baraat's royal chhatri (umbrella) with swaying tassels and a garland. */
+/** Jaan Prasthan — the baraat's royal chhatri (umbrella) with swaying tassels and a garland. */
 function BaraatArt() {
   const scallops = Array.from({ length: 8 }, (_, i) => 36 + i * 16);
   return (
