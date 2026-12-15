@@ -254,7 +254,7 @@ export const events = [
     start: '2027-01-25T17:00:00+05:30',
     day: '25',
     month: 'Jan',
-    dayPart: 'Afternoon',
+    dayPart: 'Evening',
     time: '5:00 PM',
     description: 'A joyful ritual of turmeric and marigold, filled with laughter, love and the warmth of family.',
     note: 'Followed by dinner · Chovihar also arranged',
