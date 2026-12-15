@@ -1,0 +1,141 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   DESIGN TOKENS — Supan & Moksha
+   Palette taken from the couple's logo (public/images/gallery/SupanMoksha.png):
+   forest-green M · lotus-pink स · gilded gold outline · parchment paper
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Parchment (the logo's paper) ─────────────────────────── */
+  --ivory: #fdf6e8;          /* page background */
+  --ivory-warm: #fbefd9;     /* alternate section surface */
+  --ivory-deep: #f3e1c0;     /* card inset / borders on ivory */
+  --champagne: #efd9ae;      /* soft gold surface */
+  --pearl: #fffaf0;          /* raised card surface */
+
+  /* ── Gold (the logo's gilded outline) ──────────────────── */
+  --gold-50: #f9ebcf;
+  --gold-soft: #e2c07a;
+  --gold: #c79a45;           /* primary accent — ornaments, rules */
+  --gold-deep: #9a7128;      /* gold text on ivory (AA for large text) */
+  --gold-ink: #6b4c16;       /* gold text at body size (AA 4.5:1+) */
+
+  /* ── Forest green (the groom's "M") ──────────────────────── */
+  --forest: #3f5b2b;         /* primary dark — buttons, headings (7.1:1 on ivory) */
+  --forest-deep: #2c4220;    /* dark sections */
+  --forest-night: #1a2814;   /* deepest backdrop */
+  --leaf: #6b8a3f;           /* lotus leaves, vines */
+
+  /* ── Maroon (the bride's outfit, sindoor) — sparing accent ── */
+  --maroon: #721721;
+
+  /* ── Lotus pink (the bride's "स") ────────────────────────── */
+  --lotus: #f2a7b6;          /* the letter itself — fills, petals */
+  --lotus-deep: #b04a66;     /* pink text on ivory (4.9:1) */
+  --blush: #f8d2da;
+  --blush-soft: #fdecef;
+  --peach: #f5bcc7;
+  --rose-gold: #d9748b;
+
+  /* ── Ink ─────────────────────────────────────────────────── */
+  --charcoal: #292522;       /* primary text (14.5:1 on ivory) */
+  --charcoal-soft: #5a514a;  /* secondary text (7.2:1 on ivory) */
+  --charcoal-mute: #776b62;  /* captions (4.8:1 on ivory) */
+
+  /* ── Event accents ───────────────────────────────────────── */
+  --mehndi: #557336;         /* henna leaf */
+  --mehndi-soft: #e2ead2;
+  --mehndi-mist: #f3f6ea;
+  --engage: #b04a66;         /* lotus rose */
+  --engage-soft: #fbe0e6;
+  --engage-mist: #fdf2f4;
+  --haldi: #c98a12;          /* turmeric */
+  --haldi-bright: #f0b43c;   /* marigold */
+  --haldi-soft: #fae7b5;
+  --haldi-mist: #fdf6e3;
+  --wedding: #721721;        /* sindoor maroon */
+  --wedding-soft: #ecdcc0;
+
+  /* ── Gradients ───────────────────────────────────────────── */
+  --grad-gold: linear-gradient(135deg, #f0d595 0%, #c79a45 45%, #e2c07a 70%, #9a7128 100%);
+  --grad-gold-text: linear-gradient(100deg, #9a7128 0%, #c79a45 30%, #d3a452 50%, #c79a45 70%, #7d5a1c 100%);
+  --grad-ivory: linear-gradient(180deg, #fffaf0 0%, #fdf6e8 50%, #fbefd9 100%);
+  --grad-blush: radial-gradient(120% 80% at 50% 0%, #fdecef 0%, rgba(253, 246, 232, 0) 70%);
+  --grad-forest: radial-gradient(120% 120% at 50% 0%, #3f5b2b 0%, #2c4220 55%, #1a2814 100%);
+  --grad-dawn: linear-gradient(180deg, #fdf6e8 0%, #fdecef 45%, #fbefd9 100%);
+
+  /* ── Typography ──────────────────────────────────────────── */
+  --font-display: 'Cormorant Garamond', 'Cormorant', Georgia, 'Times New Roman', serif;
+  --font-body: 'DM Sans', 'Helvetica Neue', Arial, system-ui, sans-serif;
+
+  /* Fluid type scale (mobile → desktop) */
+  --fs-hero: clamp(2.75rem, 1.6rem + 5.2vw, 6.25rem);
+  --fs-display: clamp(2.25rem, 1.4rem + 3.6vw, 4.5rem);
+  --fs-h2: clamp(2rem, 1.4rem + 2.4vw, 3.5rem);
+  --fs-h3: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  --fs-h4: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  --fs-lead: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --fs-body: clamp(0.975rem, 0.94rem + 0.18vw, 1.0625rem);
+  --fs-small: 0.875rem;
+  --fs-eyebrow: 0.75rem;
+
+  --lh-tight: 1.05;
+  --lh-heading: 1.15;
+  --lh-body: 1.7;
+  --tracking-eyebrow: 0.32em;
+  --tracking-wide: 0.14em;
+
+  /* ── Spacing (4px / 8px rhythm) ──────────────────────────── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+  --section-y: clamp(80px, 6vw + 48px, 160px);
+  --gutter: clamp(20px, 4vw, 48px);
+  --container: 1200px;
+  --container-narrow: 760px;
+
+  /* ── Radius ──────────────────────────────────────────────── */
+  --radius-xs: 2px;          /* hairline frames */
+  --radius-sm: 6px;          /* chips */
+  --radius-md: 12px;         /* cards */
+  --radius-lg: 24px;         /* feature panels */
+  --radius-arch: 999px 999px 12px 12px; /* mandap arch frame */
+  --radius-pill: 999px;
+
+  /* ── Elevation ───────────────────────────────────────────── */
+  --shadow-1: 0 1px 2px rgba(44, 66, 32, 0.06), 0 2px 8px rgba(44, 66, 32, 0.04);
+  --shadow-2: 0 4px 12px rgba(44, 66, 32, 0.06), 0 16px 40px rgba(44, 66, 32, 0.08);
+  --shadow-3: 0 10px 30px rgba(44, 66, 32, 0.1), 0 40px 80px rgba(44, 66, 32, 0.12);
+  --shadow-gold: 0 0 0 1px rgba(199, 154, 69, 0.35), 0 12px 32px rgba(154, 113, 40, 0.18);
+  --glow-gold: 0 0 40px rgba(226, 192, 122, 0.45);
+
+  /* ── Borders ─────────────────────────────────────────────── */
+  --hairline: 1px solid rgba(199, 154, 69, 0.35);
+  --hairline-strong: 1px solid rgba(199, 154, 69, 0.6);
+
+  /* ── Motion ──────────────────────────────────────────────── */
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 200ms;
+  --dur-base: 450ms;
+  --dur-slow: 900ms;
+
+  /* ── Layers ──────────────────────────────────────────────── */
+  --z-decor: 1;
+  --z-content: 2;
+  --z-nav: 50;
+  --z-player: 60;
+  --z-menu: 45; /* sits under the navbar so its close button stays reachable */
+  --z-lightbox: 90;
+  --z-intro: 100;
+
+  /* Breakpoints (reference — used in responsive.css):
+     small mobile ≤ 380 · mobile ≤ 640 · tablet ≤ 960 · laptop ≤ 1280 · desktop ≤ 1600 · large > 1600 */
+}

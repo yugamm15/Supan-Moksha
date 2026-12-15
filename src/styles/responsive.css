@@ -1,0 +1,601 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   RESPONSIVE — intentionally re-composed per breakpoint, not just shrunk.
+   large > 1600 · desktop ≤ 1600 · laptop ≤ 1280 · tablet ≤ 960 · mobile ≤ 640 · small ≤ 380
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Large desktop ───────────────────────────────────────── */
+@media (min-width: 1601px) {
+  :root {
+    --container: 1320px;
+  }
+}
+
+/* ── Laptop ──────────────────────────────────────────────── */
+@media (max-width: 1280px) {
+  .navbar__reopen span {
+    display: none;
+  }
+  .navbar__reopen {
+    width: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+  .hero__sprig--l {
+    left: -40px;
+  }
+  .hero__sprig--r {
+    right: -40px;
+  }
+}
+
+/* ── Tablet ──────────────────────────────────────────────── */
+@media (max-width: 960px) {
+  .navbar__links,
+  .navbar__reopen {
+    display: none;
+  }
+  .navbar__toggle {
+    display: inline-flex;
+  }
+
+  .hero {
+    padding: 110px 0 120px;
+  }
+  .hero__grid {
+    grid-template-columns: 1fr;
+    gap: 56px;
+    text-align: center;
+  }
+  .hero__content {
+    align-items: center;
+    order: 2;
+  }
+  .hero__visual {
+    order: 1;
+    width: min(340px, 72vw);
+    margin-top: 20px;
+  }
+  .hero__amp {
+    align-self: center;
+    margin-left: 0;
+  }
+  .hero__mandala {
+    right: auto;
+    left: 50%;
+    top: 30%;
+    margin-left: calc(min(1100px, 120vw) / -2);
+  }
+
+  .story__layout {
+    grid-template-columns: 1fr;
+  }
+  .story__sticky {
+    position: relative;
+    top: 0;
+    max-width: 520px;
+    margin-inline: auto;
+  }
+
+  /* Timeline moves to a left-hand rail */
+  .timeline__track {
+    left: 13px;
+    margin-left: 0;
+  }
+  .event {
+    grid-template-columns: 28px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  .event__node {
+    grid-column: 1;
+    margin-top: 36px;
+  }
+  .event--left .event__card,
+  .event--right .event__card {
+    grid-column: 2;
+  }
+  .event--right .event__sprig {
+    left: auto;
+    right: -30px;
+  }
+  .event--wedding .event__card {
+    border-radius: 160px 160px var(--radius-lg) var(--radius-lg);
+  }
+
+  .gallery__grid {
+    grid-template-columns: repeat(6, 1fr);
+    grid-auto-rows: 72px;
+  }
+  .gallery__item {
+    grid-column: span 3;
+    grid-row: span 3;
+  }
+  .gallery__item--tall {
+    grid-row: span 5;
+  }
+  .gallery__item--wide {
+    grid-column: span 6;
+  }
+}
+
+/* ── Mobile ──────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  :root {
+    --section-y: 88px;
+  }
+  .section-heading {
+    margin-bottom: var(--space-7);
+  }
+
+  .navbar {
+    padding: 10px 0;
+  }
+  .navbar__brand-text {
+    font-size: 1.125rem;
+  }
+
+
+  .hero__visual {
+    width: min(280px, 70vw);
+  }
+  .hero__names {
+    font-size: clamp(3.1rem, 15vw, 4.2rem);
+  }
+  .hero__rest {
+    letter-spacing: 0.3em;
+  }
+  .hero__date {
+    letter-spacing: 0.14em;
+  }
+  .hero__sprig {
+    width: 96px;
+  }
+  .hero__sprig--l {
+    left: -36px;
+    bottom: -24px;
+  }
+  .hero__sprig--r {
+    right: -36px;
+    width: 80px;
+  }
+
+  .countdown__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    width: 100%;
+  }
+  .countdown__sep {
+    display: none;
+  }
+  .countdown__unit {
+    min-width: 0;
+    padding: 14px 0 12px;
+    border: 1px solid rgba(226, 192, 122, 0.22);
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.03);
+  }
+  .countdown__value {
+    font-size: clamp(2rem, 10vw, 2.75rem);
+  }
+  .countdown__label {
+    font-size: 0.5625rem;
+    letter-spacing: 0.2em;
+  }
+
+  .story__intro {
+    margin-bottom: var(--space-8);
+  }
+  .story__chapters {
+    padding-left: 56px;
+  }
+  .story__numeral {
+    left: -56px;
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+  }
+  .story__thread {
+    left: 18px;
+  }
+  .story__sprig {
+    width: 110px;
+    top: 20px;
+    right: -40px;
+  }
+
+  .family__card {
+    padding: 64px 20px 56px;
+  }
+  .family__columns {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .family__amp {
+    flex-direction: row;
+    justify-content: center;
+    padding: 8px 0;
+  }
+  .family__paisley {
+    transform: rotate(90deg);
+  }
+  .family__paisley--flip {
+    transform: rotate(-90deg);
+  }
+
+  .event {
+    grid-template-columns: 20px 1fr;
+    gap: 12px;
+  }
+  .timeline__track {
+    left: 9px;
+  }
+  .event__node {
+    width: 20px;
+    height: 20px;
+  }
+  .event__node-dot {
+    width: 8px;
+    height: 8px;
+  }
+  .event__card {
+    padding: 26px 22px 28px;
+    gap: 16px;
+  }
+  .event__art {
+    width: 96px;
+  }
+  .event__details > div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .event--wedding .event__card {
+    border-radius: 120px 120px var(--radius-lg) var(--radius-lg);
+    padding-top: 56px;
+  }
+
+  .gallery__filters {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 2px var(--gutter) 8px;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--gutter), #000 calc(100% - var(--gutter)), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 var(--gutter), #000 calc(100% - var(--gutter)), transparent 100%);
+  }
+  .gallery__filters::-webkit-scrollbar {
+    display: none;
+  }
+  .gallery__filter {
+    flex-shrink: 0;
+  }
+  .gallery__grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 84px;
+    gap: 10px;
+  }
+  .gallery__item {
+    grid-column: span 1;
+    grid-row: span 2;
+  }
+  .gallery__item--tall {
+    grid-row: span 3;
+  }
+  .gallery__item--wide {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  .gallery__overlay {
+    opacity: 1;
+    background: linear-gradient(180deg, rgba(26, 40, 20, 0.3) 0%, rgba(26, 40, 20, 0) 35%);
+  }
+  .gallery__overlay svg {
+    display: none;
+  }
+  .photo-placeholder__label {
+    font-size: 0.5625rem;
+    padding: 4px 10px;
+    bottom: 10px;
+  }
+
+  .lightbox {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+    padding: 72px 12px 20px;
+  }
+  .lightbox__stage {
+    grid-row: 1;
+  }
+  .lightbox__photo {
+    width: 100%;
+    height: auto;
+    flex: none;
+    max-height: 100%;
+  }
+  .lightbox__nav {
+    position: absolute;
+    bottom: 18px;
+    width: 48px;
+    height: 48px;
+  }
+  .lightbox__nav--prev {
+    left: 16px;
+  }
+  .lightbox__nav--next {
+    right: 16px;
+  }
+  .lightbox__caption {
+    flex-direction: column;
+    gap: 4px;
+    padding: 0 60px;
+    font-size: 0.9375rem;
+  }
+
+  .venue__grid {
+    grid-template-columns: 1fr;
+  }
+  .venue-card__map {
+    height: 104px;
+  }
+
+  .closing__seal {
+    width: 140px;
+    height: 140px;
+  }
+  .closing__monogram {
+    width: 92px;
+  }
+
+  .player {
+    gap: 8px;
+    padding-right: 6px;
+  }
+  .player__info {
+    max-width: 104px;
+  }
+  .footer {
+    padding-bottom: calc(110px + env(safe-area-inset-bottom));
+  }
+}
+
+/* ── Small mobile ────────────────────────────────────────── */
+@media (max-width: 380px) {
+  :root {
+    --gutter: 16px;
+  }
+  .navbar__brand-text {
+    display: none;
+  }
+  .countdown__card {
+    padding-inline: 12px;
+  }
+  .countdown__value {
+    font-size: 1.9rem;
+  }
+  .player__info {
+    display: none;
+  }
+  .event__date .event__day {
+    font-size: 3.5rem;
+  }
+  .event__art {
+    width: 80px;
+  }
+}
+
+/* ── Portrait tablets & phones: frame full doorway, pillars & diyas cleanly ── */
+@media (max-aspect-ratio: 4/3) {
+  .palace__scene {
+    width: max(100vw, min(192vw, calc(100svh * 1672 / 941)));
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 11%, #000 89%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 11%, #000 89%, transparent 100%);
+  }
+}
+
+/* ── Narrower screens: tuck family corner pavilions cleanly below the card ── */
+@media (max-width: 1120px) {
+  .family {
+    padding-bottom: clamp(145px, 26vw, 235px);
+  }
+  .family__corner {
+    height: clamp(145px, 28vw, 240px);
+    z-index: 2;
+  }
+}
+
+/* ── Short landscape phones: give the gateway the full height ── */
+@media (max-height: 560px) and (orientation: landscape) {
+  .palace__caption {
+    display: none;
+  }
+  .palace__tilt {
+    padding-top: 0;
+  }
+  .palace__scene {
+    width: max(100vw, calc(100svh * 1672 / 941));
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .palace__reveal {
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-template-areas:
+      'logo eyebrow'
+      'logo names'
+      'logo divider'
+      'logo date'
+      'logo invited';
+    column-gap: 48px;
+    row-gap: 6px;
+    align-content: center;
+    justify-content: center;
+    justify-items: center;
+  }
+  .palace__logo-wrap {
+    grid-area: logo;
+    height: 74svh;
+  }
+  .palace__eyebrow {
+    grid-area: eyebrow;
+  }
+  .palace__names {
+    grid-area: names;
+    font-size: 2.6rem;
+  }
+  .palace__reveal .ornament-divider {
+    grid-area: divider;
+  }
+  .palace__date {
+    grid-area: date;
+  }
+  .palace__invited {
+    grid-area: invited;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   MOBILE POLISH — phones (WhatsApp in-app browser, Safari, Chrome)
+   ═══════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 640px) {
+  /* Hero: photo and the couple's names share the first screen */
+  .hero {
+    min-height: 0;
+    padding: 84px 0 76px;
+  }
+  .hero__grid {
+    gap: 30px;
+  }
+  .hero__visual {
+    width: min(250px, 62vw, 31svh);
+    margin-top: 8px;
+  }
+  .hero__monogram {
+    width: 52px;
+  }
+  .hero__tagline {
+    max-width: 18em;
+    letter-spacing: 0.24em;
+    line-height: 1.7;
+  }
+  .hero__invite {
+    max-width: 30ch;
+  }
+  .hero__scroll {
+    display: none;
+  }
+
+  /* Music player: a single round button until music is playing */
+  .player {
+    gap: 4px;
+    padding: 4px;
+    right: max(14px, env(safe-area-inset-right));
+    bottom: max(14px, env(safe-area-inset-bottom));
+  }
+  .player__info,
+  .player__bars {
+    display: none;
+  }
+  .player:not(.is-playing) .player__mute {
+    display: none;
+  }
+  .player__hint {
+    right: 0;
+  }
+  .player__hint::after {
+    right: 18px;
+  }
+
+  /* Gallery filters wrap onto two centred rows instead of running off-screen */
+  .gallery__filters {
+    flex-wrap: wrap;
+    justify-content: center;
+    overflow: visible;
+    margin-inline: 0;
+    padding: 0;
+    gap: 8px;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .gallery__filter {
+    flex-shrink: 1;
+    min-height: 40px;
+    padding: 0 14px;
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+  }
+
+  /* Placeholder labels wrap instead of being cut off in narrow frames */
+  .photo-placeholder__label,
+  .story__photo--b .photo-placeholder__label {
+    width: max-content;
+    max-width: calc(100% - 16px);
+    white-space: normal;
+    text-align: center;
+    justify-content: center;
+    line-height: 1.35;
+    letter-spacing: 0.08em;
+  }
+
+  /* the big story photo's label sits left, clear of the overlapping small photo */
+  .story__photo--a .photo-placeholder__label {
+    left: 12px;
+    transform: none;
+    max-width: 54%;
+  }
+
+  /* Leave room so the floating player never covers the last line of a section */
+  .venue,
+  .gallery {
+    padding-bottom: calc(var(--section-y) + 24px);
+  }
+}
+
+/* very small phones (iPhone SE 1st gen, small Androids) */
+@media (max-width: 360px) {
+  .hero__names {
+    font-size: 2.85rem;
+  }
+  .hero__rest {
+    letter-spacing: 0.22em;
+  }
+  .countdown__value {
+    font-size: 1.7rem;
+  }
+  .countdown__label {
+    letter-spacing: 0.12em;
+  }
+  .gallery__filter {
+    padding-inline: 12px;
+  }
+}
+
+/* Phones held sideways: put the photo beside the names */
+@media (max-height: 560px) and (orientation: landscape) and (max-width: 960px) {
+  .hero {
+    min-height: 0;
+    padding: 80px 0 56px;
+  }
+  .hero__grid {
+    grid-template-columns: 1fr 0.8fr;
+    gap: 32px;
+    text-align: left;
+  }
+  .hero__content {
+    align-items: flex-start;
+    order: 1;
+  }
+  .hero__visual {
+    order: 2;
+    align-self: start;
+    width: min(230px, 60vh);
+    margin-top: 12px;
+  }
+  .hero__amp {
+    align-self: flex-start;
+    margin-left: 1.1em;
+  }
+  .hero__scroll {
+    display: none;
+  }
+}
