@@ -98,7 +98,7 @@
     left: auto;
     right: -30px;
   }
-  .event--wedding .event__card {
+  .event__card {
     border-radius: 160px 160px var(--radius-lg) var(--radius-lg);
   }
 
@@ -179,7 +179,7 @@
     font-size: clamp(2rem, 10vw, 2.75rem);
   }
   .countdown__label {
-    font-size: 0.5625rem;
+    font-size: 0.625rem;
     letter-spacing: 0.2em;
   }
 
@@ -249,7 +249,7 @@
     grid-template-columns: 1fr;
     gap: 4px;
   }
-  .event--wedding .event__card {
+  .event__card {
     border-radius: 120px 120px var(--radius-lg) var(--radius-lg);
     padding-top: 56px;
   }
@@ -294,7 +294,7 @@
     display: none;
   }
   .photo-placeholder__label {
-    font-size: 0.5625rem;
+    font-size: 0.625rem;
     padding: 4px 10px;
     bottom: 10px;
   }
@@ -329,7 +329,7 @@
     flex-direction: column;
     gap: 4px;
     padding: 0 60px;
-    font-size: 0.9375rem;
+    font-size: 1rem;
   }
 
   .venue__grid {
@@ -521,7 +521,7 @@
     flex-shrink: 1;
     min-height: 40px;
     padding: 0 14px;
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     letter-spacing: 0.12em;
   }
 

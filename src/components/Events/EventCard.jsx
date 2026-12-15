@@ -11,7 +11,7 @@ export default function EventCard({ event, index }) {
   const Art = EVENT_ART[event.art || event.theme];
   const timeText = [event.dayPart, event.time].filter(Boolean).join(' · ');
   return (
-    <article className={`event event--${event.theme} ${index % 2 ? 'event--right' : 'event--left'}`} aria-labelledby={`event-${event.id}`}>
+    <article className={`event event--${event.theme}${event.tone === 'dark' ? ' event--dark' : ''} ${index % 2 ? 'event--right' : 'event--left'}`} aria-labelledby={`event-${event.id}`}>
       <div className="event__node" aria-hidden="true">
         <span className="event__node-dot" />
       </div>

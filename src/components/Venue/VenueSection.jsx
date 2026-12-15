@@ -110,16 +110,20 @@ export default function VenueSection() {
   const ref = useRef(null);
   useGsap(ref, ({ el }) => {
     const q = gsap.utils.selector(el);
-    gsap.from(q('.venue-card'), {
-      autoAlpha: 0,
-      y: 60,
-      rotateX: 8,
-      transformOrigin: '50% 100%',
-      duration: 1.3,
-      stagger: 0.12,
-      ease: 'expo.out',
-      scrollTrigger: { trigger: q('.venue__grid')[0], start: 'top 80%', once: true },
-    });
+    gsap.fromTo(
+      q('.venue-card'),
+      { autoAlpha: 0, y: 60, rotateX: 8, transformOrigin: '50% 100%' },
+      {
+        autoAlpha: 1,
+        y: 0,
+        rotateX: 0,
+        duration: 1.3,
+        stagger: 0.12,
+        ease: 'expo.out',
+        clearProps: 'transform',
+        scrollTrigger: { trigger: q('.venue__grid')[0], start: 'top 80%', once: true },
+      }
+    );
     gsap.from(q('.venue-card__pin'), {
       y: -30,
       autoAlpha: 0,

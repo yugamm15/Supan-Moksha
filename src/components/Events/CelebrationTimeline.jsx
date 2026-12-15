@@ -29,7 +29,13 @@ export default function CelebrationTimeline() {
           onEnter: () => ev.classList.add('is-lit'),
         },
       });
-      tl.from(card, { autoAlpha: 0, x: isMobile ? 0 : right ? 80 : -80, y: isMobile ? 50 : 20, duration: 1.4, ease: 'expo.out' })
+      // fromTo with explicit end values: the card has a CSS transform transition (hover lift), so
+      // reading its "current" position could catch a half-finished value and freeze it there.
+      tl.fromTo(
+        card,
+        { autoAlpha: 0, x: isMobile ? 0 : right ? 80 : -80, y: isMobile ? 50 : 20 },
+        { autoAlpha: 1, x: 0, y: 0, duration: 1.4, ease: 'expo.out', clearProps: 'transform' }
+      )
         .from(ev.querySelector('.event__node'), { scale: 0, duration: 0.8, ease: 'back.out(2.5)' }, 0)
         .from(ev.querySelector('.event__day'), { yPercent: 60, autoAlpha: 0, duration: 1.1, ease: 'expo.out' }, 0.2)
         .from(ev.querySelector('.event__art svg'), { autoAlpha: 0, scale: 0.7, rotate: right ? 12 : -12, duration: 1.6, ease: 'expo.out' }, 0.25)

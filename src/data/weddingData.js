@@ -177,6 +177,7 @@ export const venues = {
 /**
  * EVENTS — in order.
  * `theme` picks the colour palette: 'mehndi' (green) | 'engagement' (pink) | 'haldi' (turmeric) | 'wedding' (burgundy).
+ * `tone`  optional 'dark' gives the card a deep version of its palette (cards alternate light / dark).
  * `art`   picks the illustration: 'ganesh' | 'mameru' | 'ring' | 'haldi' | 'baraat' | 'wedding'.
  * `start` is the exact IST start time (used for calendar files).
  * `note`  is an optional line such as a meal that follows.
@@ -205,6 +206,7 @@ export const events = [
   {
     id: 'mameru',
     theme: 'mehndi',
+    tone: 'dark',
     art: 'mameru',
     name: 'Mameru',
     subtitle: 'Blessings from the Mosal',
@@ -243,6 +245,7 @@ export const events = [
   {
     id: 'haldi-rasam',
     theme: 'haldi',
+    tone: 'dark',
     art: 'haldi',
     name: 'Haldi Rasam',
     subtitle: 'Golden Blessings',
