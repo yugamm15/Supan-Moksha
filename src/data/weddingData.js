@@ -110,8 +110,8 @@ export const story = {
   ],
   // Couple photographs for the story section (null = placeholder frame).
   photos: [
-    { src: null, alt: 'Supan and Moksha — portrait', caption: 'Couple portrait' },
-    { src: null, alt: 'Supan and Moksha — candid moment', caption: 'A candid moment' },
+    { src: 'images/gallery/supan-moksha-5-web.jpg', alt: 'Supan and Moksha walking hand in hand under a big tree', caption: 'Couple portrait', position: '50% 80%' },
+    { src: 'images/gallery/supan-moksha-4.jpg', alt: 'Supan and Moksha holding hands on the lawn', caption: 'A candid moment', position: '50% 55%' },
   ],
 };
 
@@ -312,14 +312,14 @@ export const events = [
  */
 export const gallery = [
   { src: 'images/supan-moksha-logo-1054.jpg', alt: 'Supan and Moksha — our illustrated logo', category: 'couple', shape: 'tall' },
-  { src: 'images/gallery/bride-moksha.jpg', alt: 'Moksha, smiling in a mint green outfit', category: 'bride', shape: 'tall', position: '50% 38%' },
-  { src: null, alt: 'Supan — groom portrait', category: 'groom', shape: 'square' },
-  { src: null, alt: 'Supan and Moksha — candid', category: 'couple', shape: 'wide' },
+  { src: 'images/gallery/supan-moksha-1.jpg', alt: 'Supan holding Moksha close, both smiling', category: 'couple', shape: 'tall', position: '50% 38%' },
+  { src: 'images/gallery/bride-moksha-2.jpg', alt: 'Moksha smiling in a pink lehenga choli', category: 'bride', shape: 'tall', position: '50% 65%' },
+  { src: 'images/gallery/supan-moksha-4.jpg', alt: 'Supan and Moksha holding hands on the lawn', category: 'couple', shape: 'tall', position: '50% 55%' },
+  { src: 'images/gallery/groom-supan.jpg', alt: 'Supan in a printed kurta, adjusting his watch', category: 'groom', shape: 'tall', position: '55% 72%' },
+  { src: 'images/gallery/supan-moksha-2.jpg', alt: 'Moksha resting her head on Supan', category: 'couple', shape: 'tall', position: '50% 62%' },
   { src: 'images/gallery/bride-family.jpg', alt: 'Moksha with her family', category: 'family', shape: 'tall', position: '50% 58%' },
-  { src: null, alt: 'Celebration moment', category: 'celebration', shape: 'square' },
-  { src: null, alt: 'Supan and Moksha — portrait', category: 'couple', shape: 'square' },
-  { src: null, alt: 'Moksha with family', category: 'family', shape: 'wide' },
-  { src: null, alt: 'Celebration details', category: 'celebration', shape: 'tall' },
+  { src: 'images/gallery/supan-moksha-3.jpg', alt: 'Supan and Moksha sitting together under a tree', category: 'couple', shape: 'tall', position: '50% 62%' },
+  { src: 'images/gallery/groom-family.jpg', alt: 'Supan with his family', category: 'family', shape: 'wide', position: '50% 55%' },
 ];
 
 export const galleryCategories = [
@@ -328,7 +328,6 @@ export const galleryCategories = [
   { id: 'bride', label: 'Bride' },
   { id: 'groom', label: 'Groom' },
   { id: 'family', label: 'Family' },
-  { id: 'celebration', label: 'Celebrations' },
 ];
 
 export const closing = {
@@ -356,16 +355,18 @@ export const mameru = {
   eyebrow: 'Mameru',
   familyName: 'Chandrakant Mohanlal Mehta Family',
   lead: 'With love and gratitude to the family who bless us with the Mameru.',
-  photo: null,
-  position: null,
+  photo: 'images/gallery/mameru-family.jpg',
+  position: '50% 50%',
+  ratio: '3 / 2', // the photo's own shape, so no one at the edges is cropped out
 };
 
 export const groomFamily = {
   eyebrow: 'Our Family',
   familyName: 'Hasmukhlal Ravchandlal Shah Family',
   lead: null,
-  photo: null,
-  position: null,
+  photo: 'images/gallery/hr-shah-family.jpg',
+  position: '50% 50%',
+  ratio: '16 / 9', // the photo's own shape, so no one at the edges is cropped out
 };
 
 export const navigation = [

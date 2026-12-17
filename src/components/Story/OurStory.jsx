@@ -55,6 +55,7 @@ export default function OurStory() {
                 className="story__photo story__photo--a"
                 src={story.photos[0]?.src}
                 alt={story.photos[0]?.alt}
+                position={story.photos[0]?.position}
                 label={`${story.photos[0]?.caption} — coming soon`}
                 width={600}
                 height={800}
@@ -63,6 +64,7 @@ export default function OurStory() {
                 className="story__photo story__photo--b"
                 src={story.photos[1]?.src}
                 alt={story.photos[1]?.alt}
+                position={story.photos[1]?.position}
                 label={`${story.photos[1]?.caption} — coming soon`}
                 width={480}
                 height={600}

@@ -254,8 +254,6 @@ The build output is a static site in `dist/`. Run `npm run build` first.
 | # | Item | Where to update |
 |---|---|---|
 | 1 | **Supplied S & M monogram** (a temporary placeholder is in use) | `monogram.src` + favicon + `scripts/og-image.html` |
-| 2 | Couple, bride, groom, family and celebration photographs | `hero.photo`, `story.photos`, `gallery` |
-| 2a | Mameru family photo (Chandrakant Mohanlal Mehta Family) and Hasmukhlal Ravchandlal Shah Family photo | `mameru.photo`, `groomFamily.photo` |
 | 3 | Background song (title and artist) | `music` |
 | 4 | Optional: dress codes per event | `events[*].dressCode` |
 | 5 | Live site URL for share metadata | `index.html` (`og:url`, absolute `og:image`) |

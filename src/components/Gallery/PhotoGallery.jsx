@@ -58,7 +58,7 @@ export default function PhotoGallery() {
           id="gallery-title"
           eyebrow="Moments & Memories"
           title="A Gallery of Love"
-          lead="Portraits, candid moments and celebrations — to be filled with our favourite photographs very soon."
+          lead="Portraits, candid moments and our families — a few of our favourite photographs."
         />
 
         <div className="gallery__filters" role="group" aria-label="Filter photographs">

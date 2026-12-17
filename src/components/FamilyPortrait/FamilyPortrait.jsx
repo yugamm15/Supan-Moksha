@@ -40,6 +40,7 @@ export default function FamilyPortrait({ id, data, tone = 'ivory' }) {
             src={data.photo}
             alt={`The ${data.familyName}`}
             position={data.position || undefined}
+            ratio={data.ratio || undefined}
             label="Family photo coming soon"
           />
           <CornerOrnament position="tl" />
