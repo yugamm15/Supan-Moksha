@@ -2,10 +2,12 @@ import { useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { gsap, prefersReducedMotion } from '../../animations/gsapAnimations';
 import { stopScroll, startScroll } from '../../animations/smoothScroll';
+import { useContent } from '../../i18n/LanguageContext';
 import PhotoFrame from '../UI/PhotoFrame';
 
 /** Accessible lightbox: Esc closes, ← → navigate, swipe on touch, focus is trapped and restored. */
 export default function Lightbox({ items, index, onClose, onIndex }) {
+  const { t } = useContent();
   const ref = useRef(null);
   const stageRef = useRef(null);
   const dir = useRef(0);
@@ -83,29 +85,29 @@ export default function Lightbox({ items, index, onClose, onIndex }) {
       className="lightbox"
       role="dialog"
       aria-modal="true"
-      aria-label={`Photo ${index + 1} of ${items.length}: ${item.alt}`}
+      aria-label={t.photoOf(index + 1, items.length, item.alt)}
       onClick={(e) => e.target === e.currentTarget && onClose()}
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
     >
-      <button type="button" className="lightbox__close" onClick={onClose} aria-label="Close gallery">
+      <button type="button" className="lightbox__close" onClick={onClose} aria-label={t.closeGallery}>
         <X size={22} strokeWidth={1.4} />
       </button>
-      <button type="button" className="lightbox__nav lightbox__nav--prev" onClick={prev} aria-label="Previous photo">
+      <button type="button" className="lightbox__nav lightbox__nav--prev" onClick={prev} aria-label={t.previousPhoto}>
         <ChevronLeft size={26} strokeWidth={1.3} />
       </button>
 
       <figure ref={stageRef} className="lightbox__stage">
-        <PhotoFrame className="lightbox__photo" src={item.src} alt={item.alt} label="Photograph coming soon" eager />
+        <PhotoFrame className="lightbox__photo" src={item.src} alt={item.alt} label={t.photoSoon} eager />
         <figcaption className="lightbox__caption">
           <span>{item.alt}</span>
           <span className="lightbox__count">
-            {String(index + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}
+            {t.num(`${String(index + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`)}
           </span>
         </figcaption>
       </figure>
 
-      <button type="button" className="lightbox__nav lightbox__nav--next" onClick={next} aria-label="Next photo">
+      <button type="button" className="lightbox__nav lightbox__nav--next" onClick={next} aria-label={t.nextPhoto}>
         <ChevronRight size={26} strokeWidth={1.3} />
       </button>
     </div>

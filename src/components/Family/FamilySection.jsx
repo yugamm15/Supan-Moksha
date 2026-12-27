@@ -1,5 +1,6 @@
 import { useRef } from 'react';
-import { families, asset } from '../../data/weddingData';
+import { asset } from '../../data/weddingData';
+import { useContent } from '../../i18n/LanguageContext';
 import useGsap from '../../hooks/useGsap';
 import { gsap } from '../../animations/gsapAnimations';
 import Monogram from '../UI/Monogram';
@@ -7,22 +8,25 @@ import PendingValue from '../UI/PendingValue';
 import { CornerOrnament, OrnamentDivider, Paisley } from '../UI/FloralDecorations';
 
 function Side({ person, align }) {
+  const { t } = useContent();
+  const relation = <p className="family__relation">{person.relation}</p>;
   return (
     <div className={`family__side family__side--${align}`}>
       <p className="eyebrow family__role">{person.role}</p>
       <h3 className="family__name">{person.name}</h3>
-      <p className="family__relation">{person.relation}</p>
+      {!t.relationAfterParents && relation}
       <ul className="family__parents">
         {person.parents.map((p) => (
           <li key={p.label}>
             <span className="family__parent-label">{p.label}</span>
-            <PendingValue className="family__parent-name" value={p.name} fallback="Details to be updated" />
+            <PendingValue className="family__parent-name" value={p.name} fallback={t.detailsSoon} />
           </li>
         ))}
       </ul>
+      {t.relationAfterParents && relation}
       <div className="family__house">
-        <span className="family__parent-label">Family</span>
-        <PendingValue className="family__house-name" value={person.familyName} fallback="Details to be updated" />
+        <span className="family__parent-label">{t.family}</span>
+        <PendingValue className="family__house-name" value={person.familyName} fallback={t.detailsSoon} />
       </div>
     </div>
   );
@@ -30,6 +34,7 @@ function Side({ person, align }) {
 
 /** SECTION 05 — Traditional family invitation card. */
 export default function FamilySection() {
+  const { families, t } = useContent();
   const ref = useRef(null);
 
   useGsap(ref, ({ el }) => {
@@ -81,7 +86,7 @@ export default function FamilySection() {
           </div>
 
           <OrnamentDivider />
-          <p className="family__closing">and request the honour of your gracious presence with family &amp; friends.</p>
+          <p className="family__closing">{t.familyClosing}</p>
           {families.hosts && (
             <div className="family__hosts">
               <span className="family__parent-label">{families.hosts.label}</span>

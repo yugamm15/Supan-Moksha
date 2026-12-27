@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { closing, couple, weddingDate, families } from '../../data/weddingData';
+import { useContent } from '../../i18n/LanguageContext';
 import useGsap from '../../hooks/useGsap';
 import { gsap } from '../../animations/gsapAnimations';
 import Monogram from '../UI/Monogram';
@@ -7,6 +7,7 @@ import { FloatingPetals, FloralSprig, Mandala, OrnamentDivider } from '../UI/Flo
 
 /** SECTION 09 — The closing invitation, on a deep forest-green night with a halo-drawn monogram. */
 export default function FinalInvitation() {
+  const { closing, couple, weddingDate, families } = useContent();
   const ref = useRef(null);
 
   useGsap(ref, ({ el }) => {

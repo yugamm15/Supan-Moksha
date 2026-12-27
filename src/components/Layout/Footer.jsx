@@ -1,11 +1,12 @@
 import { ArrowUp, Heart, MailOpen } from 'lucide-react';
-import { couple, footer, weddingDate } from '../../data/weddingData';
+import { useContent } from '../../i18n/LanguageContext';
 import { scrollToSection } from '../../animations/smoothScroll';
 import Monogram from '../UI/Monogram';
 import { OrnamentDivider } from '../UI/FloralDecorations';
 
 /** SECTION 10 — Minimal footer. */
 export default function Footer({ onReopen }) {
+  const { couple, footer, weddingDate, t } = useContent();
   return (
     <footer className="footer">
       <div className="container footer__inner">
@@ -19,15 +20,15 @@ export default function Footer({ onReopen }) {
 
         <div className="footer__actions">
           <button type="button" className="footer__link" onClick={onReopen}>
-            <MailOpen size={15} strokeWidth={1.5} aria-hidden="true" /> Reopen invitation
+            <MailOpen size={15} strokeWidth={1.5} aria-hidden="true" /> {t.reopen}
           </button>
-          <button type="button" className="footer__top" onClick={() => scrollToSection('top')} aria-label="Back to top">
+          <button type="button" className="footer__top" onClick={() => scrollToSection('top')} aria-label={t.backToTop}>
             <ArrowUp size={18} strokeWidth={1.5} />
           </button>
         </div>
 
         <p className="footer__credit">
-          {footer.credit} <Heart size={12} strokeWidth={1.5} aria-hidden="true" /> {new Date(weddingDate.iso).getFullYear()}
+          {footer.credit} <Heart size={12} strokeWidth={1.5} aria-hidden="true" /> {t.num(new Date(weddingDate.iso).getFullYear())}
         </p>
       </div>
     </footer>

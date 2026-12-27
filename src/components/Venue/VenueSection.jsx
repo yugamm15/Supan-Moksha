@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { MapPin, Navigation, CalendarDays, Clock3, Map as MapIcon, Info, Route, UtensilsCrossed } from 'lucide-react';
-import { events, isPending } from '../../data/weddingData';
+import { isPending } from '../../data/weddingData';
+import { useContent } from '../../i18n/LanguageContext';
 import useGsap from '../../hooks/useGsap';
 import { gsap } from '../../animations/gsapAnimations';
 import SectionHeading from '../UI/SectionHeading';
@@ -19,6 +20,7 @@ function mapLinks(venue) {
 }
 
 function VenueCard({ venue, list }) {
+  const { t } = useContent();
   const links = !isPending(venue.address) || venue.mapsUrl ? mapLinks(venue) : null;
   const theme = list[list.length - 1].theme;
 
@@ -26,7 +28,7 @@ function VenueCard({ venue, list }) {
     <article className={`venue-card venue-card--${theme}`} aria-labelledby={`venue-${list[0].venueId}`}>
       {!venue.mapsUrl && (
         <span className="venue-card__ribbon">
-          <Info size={12} strokeWidth={1.8} aria-hidden="true" /> Exact map pin coming soon
+          <Info size={12} strokeWidth={1.8} aria-hidden="true" /> {t.mapPinSoon}
         </span>
       )}
       <div className="venue-card__map" aria-hidden="true">
@@ -41,12 +43,12 @@ function VenueCard({ venue, list }) {
         </span>
       </div>
       <div className="venue-card__body">
-        <p className="eyebrow venue-card__event">{[...new Set(list.map((e) => e.day))].join(' & ')} January 2027</p>
+        <p className="eyebrow venue-card__event">{t.venueDays(list)}</p>
         <h3 id={`venue-${list[0].venueId}`} className="venue-card__name">
-          <PendingValue value={venue.name} fallback="Venue to be announced" />
+          <PendingValue value={venue.name} fallback={t.venueTba} />
         </h3>
         <address className="venue-card__address">
-          <PendingValue value={venue.address} fallback="Address will be shared soon" />
+          <PendingValue value={venue.address} fallback={t.addressSoon} />
         </address>
         <ul className="venue-card__schedule">
           {list.map((ev) => (
@@ -54,15 +56,15 @@ function VenueCard({ venue, list }) {
               <span className="venue-card__when">
                 <CalendarDays size={14} strokeWidth={1.5} aria-hidden="true" />
                 <time dateTime={ev.start || ev.isoDate}>
-                  {ev.date.split(',')[0].slice(0, 3)}, {ev.day} {ev.month}
+                  {t.shortDate(ev)}
                 </time>
                 <Clock3 size={14} strokeWidth={1.5} aria-hidden="true" />
-                <PendingValue value={ev.time} fallback="Time TBA" />
+                <PendingValue value={ev.time} fallback={t.timeTba} />
               </span>
               <span className="venue-card__what">{ev.name}</span>
               {ev.route && (
                 <span className="venue-card__extra">
-                  <Route size={13} strokeWidth={1.5} aria-hidden="true" /> From {ev.route.from} to {ev.route.to}
+                  <Route size={13} strokeWidth={1.5} aria-hidden="true" /> {t.routeLine(ev.route)}
                 </span>
               )}
               {ev.note && (
@@ -77,15 +79,15 @@ function VenueCard({ venue, list }) {
           {links ? (
             <>
               <AnimatedButton href={links.view} target="_blank" rel="noopener noreferrer" variant="ghost" size="sm" icon={<MapIcon size={15} strokeWidth={1.5} />}>
-                Google Maps
+                {t.googleMaps}
               </AnimatedButton>
               <AnimatedButton href={links.directions} target="_blank" rel="noopener noreferrer" variant="burgundy" size="sm" icon={<Navigation size={15} strokeWidth={1.5} />}>
-                Get Directions
+                {t.getDirections}
               </AnimatedButton>
             </>
           ) : (
             <p className="venue-card__soon">
-              <Navigation size={14} strokeWidth={1.5} aria-hidden="true" /> Map &amp; directions will appear here once the venue is confirmed.
+              <Navigation size={14} strokeWidth={1.5} aria-hidden="true" /> {t.mapSoon}
             </p>
           )}
         </div>
@@ -107,6 +109,7 @@ function byVenue(list) {
 
 /** SECTION 08 — Venue & location, one card per venue listing what happens there. */
 export default function VenueSection() {
+  const { events, t } = useContent();
   const ref = useRef(null);
   useGsap(ref, ({ el }) => {
     const q = gsap.utils.selector(el);
@@ -140,9 +143,9 @@ export default function VenueSection() {
       <div className="container">
         <SectionHeading
           id="venue-title"
-          eyebrow="Where We Celebrate"
-          title="Venues & Directions"
-          lead="All celebrations are in Ahmedabad. Tap a venue for map and directions."
+          eyebrow={t.venuesEyebrow}
+          title={t.venuesTitle}
+          lead={t.venuesLead}
         />
         <div className="venue__grid">
           {byVenue(events).map(({ venue, list }) => (

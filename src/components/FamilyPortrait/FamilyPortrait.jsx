@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import { useContent } from '../../i18n/LanguageContext';
 import useGsap from '../../hooks/useGsap';
 import { gsap } from '../../animations/gsapAnimations';
 import SectionHeading from '../UI/SectionHeading';
@@ -10,6 +11,7 @@ import { CornerOrnament } from '../UI/FloralDecorations';
  * Used for the Mameru family and the Hasmukhlal Ravchandbhai Shah family.
  */
 export default function FamilyPortrait({ id, data, tone = 'ivory' }) {
+  const { t } = useContent();
   const ref = useRef(null);
   useGsap(ref, ({ el }) => {
     const q = gsap.utils.selector(el);
@@ -38,10 +40,10 @@ export default function FamilyPortrait({ id, data, tone = 'ivory' }) {
           <PhotoFrame
             className="family-portrait__photo"
             src={data.photo}
-            alt={`The ${data.familyName}`}
+            alt={t.familyPhotoAlt(data.familyName)}
             position={data.position || undefined}
             ratio={data.ratio || undefined}
-            label="Family photo coming soon"
+            label={t.familyPhotoSoon}
           />
           <CornerOrnament position="tl" />
           <CornerOrnament position="tr" />

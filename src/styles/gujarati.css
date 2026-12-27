@@ -1,0 +1,162 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   LANGUAGE SWITCH + GUJARATI TYPOGRAPHY
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  padding: 3px;
+  border: 1px solid rgba(199, 154, 69, 0.5);
+  border-radius: var(--radius-pill);
+}
+.lang-switch__option {
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  font-family: 'DM Sans', 'Hind Vadodara', system-ui, sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--gold-ink);
+  transition: background var(--dur-base), color var(--dur-base);
+}
+.lang-switch__option[aria-pressed='true'] {
+  background: var(--forest);
+  color: var(--ivory);
+}
+.lang-switch__option.is-pending {
+  background: var(--gold-soft);
+  color: #2a0a10;
+  transition: none;
+}
+
+/* on the night-time doors */
+.palace__lang {
+  pointer-events: auto;
+  border-color: rgba(226, 192, 122, 0.4);
+  background: rgba(58, 11, 21, 0.55);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.palace__lang .lang-switch__option {
+  color: rgba(246, 227, 173, 0.9);
+}
+.palace__lang .lang-switch__option[aria-pressed='true'] {
+  background: var(--gold-soft);
+  color: #2a0a10;
+}
+.palace__names-text {
+  display: inline-block;
+  perspective: 700px;
+}
+.palace__names-text[hidden] {
+  display: none;
+}
+
+/* Switching language swaps every section at once; the browser's scroll anchoring would then
+   shift the page away from the guest's place (see src/i18n/readingPlace.js). */
+html,
+body {
+  overflow-anchor: none;
+}
+
+/* small laptops: keep the menu on one line beside the switch */
+@media (max-width: 1120px) {
+  .navbar__link,
+  .navbar__brand-text {
+    white-space: nowrap;
+  }
+  .navbar__link {
+    letter-spacing: 0.1em;
+  }
+  .navbar__inner {
+    gap: 14px;
+  }
+}
+
+@media (max-width: 960px) {
+  .navbar__lang {
+    margin-left: auto;
+  }
+  .navbar__toggle {
+    margin-left: 0;
+  }
+}
+/* phones: the top bar shows only the language you can switch to */
+@media (max-width: 640px) {
+  .navbar__inner {
+    gap: 12px;
+  }
+  .navbar__lang .lang-switch__option {
+    min-height: 38px;
+  }
+  .navbar__lang .lang-switch__option[aria-pressed='true'] {
+    display: none;
+  }
+  .palace__controls {
+    flex-wrap: wrap;
+    padding-inline: 12px;
+  }
+  .palace__lang {
+    order: -1;
+  }
+  .palace__controls::before {
+    /* puts the language switch on a row of its own */
+    content: '';
+    order: 0;
+    flex-basis: 100%;
+    height: 0;
+    margin-top: -10px;
+  }
+}
+
+/* ── Gujarati ────────────────────────────────────────────────────────────────
+   Latin letters and "&" keep the original fonts; Gujarati letters fall through to
+   Rasa (display) and Hind Vadodara (text). */
+html[lang='gu'] {
+  --font-display: 'Cormorant Garamond', 'Rasa', 'Gujarati Sangam MN', 'Noto Serif Gujarati', serif;
+  --font-body: 'DM Sans', 'Hind Vadodara', 'Gujarati Sangam MN', 'Noto Sans Gujarati', system-ui, sans-serif;
+  --fs-eyebrow: 1rem;
+  --lh-heading: 1.35;
+}
+/* Letter-spacing pulls Gujarati words apart and slanting distorts them. !important also
+   holds during the GSAP entrances, which animate letter-spacing inline. */
+html[lang='gu'] body * {
+  letter-spacing: normal !important;
+  font-style: normal !important;
+}
+
+/* room for the vowel signs above and below, including inside the clipped reveal lines */
+html[lang='gu'] :is(.section-heading__title, .event__name, .family__name, .venue-card__name, .story__chapter h3, .closing__names, .mobile-menu__item, .countdown__title) {
+  line-height: 1.35;
+}
+html[lang='gu'] :is(.hero__names, .palace__names) {
+  line-height: 1.25;
+}
+html[lang='gu'] :is(.word, .line) {
+  padding-block: 0.12em;
+  margin-block: -0.12em;
+}
+html[lang='gu'] .event__day {
+  line-height: 1.05;
+}
+html[lang='gu'] :is(.event__month, .venue-card__what, .venue-card__when) {
+  line-height: 1.5;
+}
+
+/* labels designed as tiny spaced capitals are too small to read in Gujarati */
+html[lang='gu'] :is(.navbar__link, .mobile-menu__reopen, .btn, .gallery__filter, .footer__link, .palace__date, .hero__scroll-text, .venue-card__when) {
+  font-size: 0.9375rem;
+}
+html[lang='gu'] :is(.navbar__reopen, .palace__chip, .palace__skip, .event__details dt, .event__month, .family__parent-label, .countdown__label, .gallery__tag, .palace__caption-eyebrow, .player__artist, .player__hint, .footer__credit) {
+  font-size: 0.875rem;
+}
+html[lang='gu'] .hero__rest {
+  margin-top: 0;
+  font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.3125rem);
+}
+html[lang='gu'] .hero__amp {
+  font-style: italic !important;
+}

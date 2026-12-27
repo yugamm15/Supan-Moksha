@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { events } from '../../data/weddingData';
+import { useContent } from '../../i18n/LanguageContext';
 import useGsap from '../../hooks/useGsap';
 import { gsap } from '../../animations/gsapAnimations';
 import SectionHeading from '../UI/SectionHeading';
@@ -7,6 +7,7 @@ import EventCard from './EventCard';
 
 /** SECTION 06 — The celebrations on a gold thread that fills as you scroll. */
 export default function CelebrationTimeline() {
+  const { events, t } = useContent();
   const ref = useRef(null);
 
   useGsap(ref, ({ el, isMobile }) => {
@@ -61,9 +62,9 @@ export default function CelebrationTimeline() {
       <div className="container">
         <SectionHeading
           id="celebrations-title"
-          eyebrow="24 — 26 January 2027"
-          title="Wedding Celebrations"
-          lead="Three days, six celebrations — each one a different colour of joy. We would be honoured to have you with us for every moment."
+          eyebrow={t.celebrationsEyebrow}
+          title={t.celebrationsTitle}
+          lead={t.celebrationsLead}
         />
 
         <div className="timeline">

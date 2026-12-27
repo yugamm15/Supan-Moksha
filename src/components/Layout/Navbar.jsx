@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { Menu, X, MailOpen } from 'lucide-react';
-import { navigation, couple, weddingDate } from '../../data/weddingData';
+import { useContent } from '../../i18n/LanguageContext';
 import { scrollToSection, stopScroll, startScroll } from '../../animations/smoothScroll';
 import { gsap, prefersReducedMotion } from '../../animations/gsapAnimations';
 import Monogram from '../UI/Monogram';
+import LanguageSwitch from '../UI/LanguageSwitch';
 
 /** Floating navigation with active-section indicator and an elegant full-screen mobile menu. */
 export default function Navbar({ visible, onReopen }) {
+  const { navigation, couple, weddingDate, t } = useContent();
   const [active, setActive] = useState('home');
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -46,7 +48,7 @@ export default function Navbar({ visible, onReopen }) {
     );
     sections.forEach((s) => io.observe(s));
     return () => io.disconnect();
-  }, [visible]);
+  }, [visible, navigation]); // the sections are rebuilt when the language changes
 
   // Mobile menu: lock scroll, animate links, Esc to close, restore focus
   useEffect(() => {
@@ -80,8 +82,8 @@ export default function Navbar({ visible, onReopen }) {
       <header
         className={`navbar ${visible ? 'is-visible' : ''} ${scrolled ? 'is-scrolled' : ''} ${hidden && !menuOpen ? 'is-hidden' : ''}`}
       >
-        <nav className="navbar__inner" aria-label="Main">
-          <a href="#home" className="navbar__brand" onClick={(e) => go(e, 'home')} aria-label={`${couple.short} — back to top`}>
+        <nav className="navbar__inner" aria-label={t.mainNav}>
+          <a href="#home" className="navbar__brand" onClick={(e) => go(e, 'home')} aria-label={`${couple.short} — ${t.backToTop}`}>
             <Monogram size={36} decorative eager />
             <span className="navbar__brand-text">
               {couple.groom.firstName} <em>&amp;</em> {couple.bride.firstName}
@@ -103,9 +105,11 @@ export default function Navbar({ visible, onReopen }) {
             ))}
           </ul>
 
-          <button type="button" className="navbar__reopen" onClick={onReopen}>
+          <LanguageSwitch className="navbar__lang" />
+
+          <button type="button" className="navbar__reopen" onClick={onReopen} aria-label={t.reopen}>
             <MailOpen size={15} strokeWidth={1.5} aria-hidden="true" />
-            <span>Invitation</span>
+            <span>{t.invitation}</span>
           </button>
 
           <button
@@ -114,7 +118,7 @@ export default function Navbar({ visible, onReopen }) {
             className="navbar__toggle"
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
-            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-label={menuOpen ? t.closeMenu : t.openMenu}
             onClick={() => setMenuOpen((o) => !o)}
           >
             {menuOpen ? <X size={22} strokeWidth={1.4} /> : <Menu size={22} strokeWidth={1.4} />}
@@ -128,7 +132,7 @@ export default function Navbar({ visible, onReopen }) {
         className={`mobile-menu ${menuOpen ? 'is-open' : ''}`}
         role="dialog"
         aria-modal="true"
-        aria-label="Menu"
+        aria-label={t.menu}
         aria-hidden={!menuOpen}
         inert={!menuOpen}
       >
@@ -141,7 +145,7 @@ export default function Navbar({ visible, onReopen }) {
                   className={`mobile-menu__item ${active === item.id ? 'is-active' : ''}`}
                   onClick={(e) => go(e, item.id)}
                 >
-                  <span className="mobile-menu__num">0{i + 1}</span>
+                  <span className="mobile-menu__num">{t.num(`0${i + 1}`)}</span>
                   {item.label}
                 </a>
               </li>
@@ -155,7 +159,7 @@ export default function Navbar({ visible, onReopen }) {
               onReopen();
             }}
           >
-            <MailOpen size={16} strokeWidth={1.5} aria-hidden="true" /> Reopen the invitation
+            <MailOpen size={16} strokeWidth={1.5} aria-hidden="true" /> {t.reopenThe}
           </button>
           <p className="mobile-menu__date">{weddingDate.display}</p>
         </div>

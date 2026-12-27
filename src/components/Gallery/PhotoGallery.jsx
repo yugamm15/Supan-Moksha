@@ -1,6 +1,6 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Expand } from 'lucide-react';
-import { gallery, galleryCategories } from '../../data/weddingData';
+import { useContent } from '../../i18n/LanguageContext';
 import useGsap from '../../hooks/useGsap';
 import { gsap, ScrollTrigger, prefersReducedMotion } from '../../animations/gsapAnimations';
 import SectionHeading from '../UI/SectionHeading';
@@ -9,15 +9,18 @@ import Lightbox from './Lightbox';
 
 /** SECTION 07 — Editorial gallery with category filters and a lightbox. */
 export default function PhotoGallery() {
+  const { gallery, galleryCategories, lang, t } = useContent();
+  // English shows the plain category id, exactly as in weddingData.js
+  const categoryName = (id) => (lang === 'en' ? id : galleryCategories.find((c) => c.id === id)?.label || id);
   const ref = useRef(null);
   const gridRef = useRef(null);
   const [filter, setFilter] = useState('all');
   const [open, setOpen] = useState(null);
 
-  const items = useMemo(() => (filter === 'all' ? gallery : gallery.filter((g) => g.category === filter)), [filter]);
+  const items = useMemo(() => (filter === 'all' ? gallery : gallery.filter((g) => g.category === filter)), [filter, gallery]);
   const counts = useMemo(
     () => Object.fromEntries(galleryCategories.map((c) => [c.id, c.id === 'all' ? gallery.length : gallery.filter((g) => g.category === c.id).length])),
-    []
+    [gallery, galleryCategories]
   );
 
   useGsap(ref, ({ el }) => {
@@ -56,12 +59,12 @@ export default function PhotoGallery() {
       <div className="container">
         <SectionHeading
           id="gallery-title"
-          eyebrow="Moments & Memories"
-          title="A Gallery of Love"
-          lead="Portraits, candid moments and our families — a few of our favourite photographs."
+          eyebrow={t.galleryEyebrow}
+          title={t.galleryTitle}
+          lead={t.galleryLead}
         />
 
-        <div className="gallery__filters" role="group" aria-label="Filter photographs">
+        <div className="gallery__filters" role="group" aria-label={t.filterPhotos}>
           {galleryCategories
             .filter((c) => counts[c.id] > 0)
             .map((c) => (
@@ -73,7 +76,7 @@ export default function PhotoGallery() {
                 onClick={() => setFilter(c.id)}
               >
                 {c.label}
-                <sup>{counts[c.id]}</sup>
+                <sup>{t.num(counts[c.id])}</sup>
               </button>
             ))}
         </div>
@@ -81,10 +84,10 @@ export default function PhotoGallery() {
         <ul ref={gridRef} className="gallery__grid">
           {items.map((item, i) => (
             <li key={`${filter}-${i}`} className={`gallery__item gallery__item--${item.shape}`}>
-              <button type="button" className="gallery__button" onClick={() => setOpen(i)} aria-label={`Open photo: ${item.alt}`}>
-                <PhotoFrame src={item.src} alt={item.alt} position={item.position} label={`${item.category} photo coming soon`} />
+              <button type="button" className="gallery__button" onClick={() => setOpen(i)} aria-label={t.openPhoto(item.alt)}>
+                <PhotoFrame src={item.src} alt={item.alt} position={item.position} label={t.categoryPhotoSoon(item.category)} />
                 <span className="gallery__overlay" aria-hidden="true">
-                  <span className="gallery__tag">{item.category}</span>
+                  <span className="gallery__tag">{categoryName(item.category)}</span>
                   <Expand size={18} strokeWidth={1.4} />
                 </span>
               </button>

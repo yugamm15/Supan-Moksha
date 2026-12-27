@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { story } from '../../data/weddingData';
+import { useContent } from '../../i18n/LanguageContext';
 import useGsap from '../../hooks/useGsap';
 import { gsap, maskReveal, parallax, splitWords } from '../../animations/gsapAnimations';
 import SectionHeading from '../UI/SectionHeading';
@@ -8,6 +8,7 @@ import { FloralSprig, Paisley } from '../UI/FloralDecorations';
 
 /** SECTION 04 — Our Story: a sticky photo column beside three scroll-revealed chapters. */
 export default function OurStory() {
+  const { story, t } = useContent();
   const ref = useRef(null);
 
   useGsap(ref, ({ el, isMobile }) => {
@@ -56,7 +57,7 @@ export default function OurStory() {
                 src={story.photos[0]?.src}
                 alt={story.photos[0]?.alt}
                 position={story.photos[0]?.position}
-                label={`${story.photos[0]?.caption} — coming soon`}
+                label={t.comingSoon(story.photos[0]?.caption)}
                 width={600}
                 height={800}
               />
@@ -65,7 +66,7 @@ export default function OurStory() {
                 src={story.photos[1]?.src}
                 alt={story.photos[1]?.alt}
                 position={story.photos[1]?.position}
-                label={`${story.photos[1]?.caption} — coming soon`}
+                label={t.comingSoon(story.photos[1]?.caption)}
                 width={480}
                 height={600}
               />

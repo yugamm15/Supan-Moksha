@@ -3,9 +3,18 @@ import { FastForward, Volume2, VolumeX } from 'lucide-react';
 import { gsap, prefersReducedMotion } from '../../animations/gsapAnimations';
 import { createGoldParticles } from '../../animations/goldParticles';
 import { createIntroSound } from '../../utils/introSound';
-import { intro, weddingDate, logo, asset } from '../../data/weddingData';
+import { asset } from '../../data/weddingData';
+import { useContent } from '../../i18n/LanguageContext';
+import { content } from '../../i18n/content';
+import LanguageSwitch from '../UI/LanguageSwitch';
 import { OrnamentDivider, Mandala } from '../UI/FloralDecorations';
 import { PalaceDefs, DoorLeaf, PalaceGateway, Diya, DOOR_IMG } from './PalaceDoors';
+
+/**
+ * One entry per visible letter. Gujarati vowel signs and joined consonants (મો, ક્ષા) stay
+ * together, because splitting them would break the letter shapes.
+ */
+const letters = (text) => text.match(/(?:\p{L}\u0ACD)*\p{L}\p{M}*|[^]/gu) || [];
 
 /** Resolve once the door artwork, the logo and the fonts are ready (or after `maxWait` ms). */
 function waitForAssets(urls, maxWait) {
@@ -33,6 +42,7 @@ function waitForAssets(urls, maxWait) {
  * browsers block sound before that), gold particle canvas, mouse / phone-tilt parallax.
  */
 export default function InvitationIntro({ onOpen, onDone }) {
+  const { intro, weddingDate, logo, lang, t } = useContent();
   const root = useRef(null);
   const canvasRef = useRef(null);
   const sound = useRef(null);
@@ -140,13 +150,17 @@ export default function InvitationIntro({ onOpen, onDone }) {
         .fromTo(q('.palace__logo img'), { scale: 1.35, filter: 'brightness(1.7) saturate(0.4)' }, { scale: 1.04, filter: 'brightness(1) saturate(1)', duration: 2.6 }, 7.1)
         .from(q('.palace__logo-ring'), { autoAlpha: 0, scale: 0.92, duration: 1.6 }, 7.7)
         .fromTo(q('.palace__logo-shine'), { xPercent: -130 }, { xPercent: 130, duration: 1.4, ease: 'power2.inOut' }, 8.5)
-        .to(q('.palace__names .char'), { autoAlpha: 1, yPercent: 0, rotateX: 0, filter: 'blur(0px)', duration: 1.3, stagger: 0.05 }, 7.9)
         .fromTo(q('.palace__shine'), { xPercent: -130 }, { xPercent: 130, duration: 1.6, ease: 'power2.inOut' }, 8.9)
         .from(q('.palace__reveal .ornament-divider'), { scaleX: 0, autoAlpha: 0, duration: 1.2 }, 8.6)
         .from(q('.palace__date, .palace__invited'), { autoAlpha: 0, y: 14, duration: 1.1, stagger: 0.15 }, 8.9)
 
         // 6 · the logo flies into the hero's arch as the site appears
         .add(() => exit(), 11);
+
+      // the names are written in both languages (one is hidden), so switching never restarts the doors
+      q('.palace__names-text').forEach((name) =>
+        tl.to(name.querySelectorAll('.char'), { autoAlpha: 1, yPercent: 0, rotateX: 0, filter: 'blur(0px)', duration: 1.3, stagger: 0.05 }, 7.9)
+      );
 
       function exit() {
         if (exiting.current) return;
@@ -270,7 +284,7 @@ export default function InvitationIntro({ onOpen, onDone }) {
     setAudio(next);
   }
 
-  const soundLabel = audio === 'locked' ? 'Tap for sound' : audio === 'on' ? 'Sound on' : 'Sound off';
+  const soundLabel = audio === 'locked' ? t.soundLocked : audio === 'on' ? t.soundOn : t.soundOff;
 
   return (
     <div ref={root} className="palace" role="dialog" aria-modal="true" aria-labelledby="intro-title">
@@ -311,7 +325,7 @@ export default function InvitationIntro({ onOpen, onDone }) {
 
       <div className={`palace__loader${loading ? '' : ' is-done'}`} aria-hidden={!loading}>
         <span className="palace__loader-ring" />
-        <span className="palace__loader-text" role="status">Opening the invitation…</span>
+        <span className="palace__loader-text" role="status">{t.loading}</span>
       </div>
 
       <div className="palace__flash" />
@@ -328,9 +342,13 @@ export default function InvitationIntro({ onOpen, onDone }) {
           </div>
         </div>
         <h1 id="intro-title" className="palace__names" aria-label={intro.names}>
-          {intro.names.split('').map((c, i, all) => (
-            <span key={i} className={c === '&' ? 'char char--amp' : all.indexOf('&') < i ? 'char char--bride' : 'char'} aria-hidden="true">
-              {c === ' ' ? ' ' : c}
+          {Object.values(content).map((c) => (
+            <span key={c.lang} lang={c.lang} className="palace__names-text" hidden={c.lang !== lang} aria-hidden="true">
+              {letters(c.intro.names).map((ch, i, all) => (
+                <span key={i} className={ch === '&' ? 'char char--amp' : all.indexOf('&') < i ? 'char char--bride' : 'char'}>
+                  {ch === ' ' ? '\u00A0' : ch}
+                </span>
+              ))}
             </span>
           ))}
           <span className="palace__shine" aria-hidden="true" />
@@ -341,6 +359,7 @@ export default function InvitationIntro({ onOpen, onDone }) {
       </div>
 
       <div className="palace__controls">
+        <LanguageSwitch className="palace__lang" onBeforeChange={() => !exiting.current} />
         {audio !== 'none' ? (
           <button type="button" className={`palace__chip palace__chip--${audio}`} onClick={toggleSound} aria-pressed={audio === 'on'}>
             {audio === 'on' ? <Volume2 size={14} strokeWidth={1.6} aria-hidden="true" /> : <VolumeX size={14} strokeWidth={1.6} aria-hidden="true" />}
@@ -348,7 +367,7 @@ export default function InvitationIntro({ onOpen, onDone }) {
           </button>
         ) : null}
         <button type="button" className="palace__skip" onClick={skip}>
-          <FastForward size={14} strokeWidth={1.5} aria-hidden="true" /> Skip intro
+          <FastForward size={14} strokeWidth={1.5} aria-hidden="true" /> {t.skipIntro}
         </button>
       </div>
     </div>

@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { ArrowDown, Sparkles } from 'lucide-react';
-import { couple, hero, weddingDate } from '../../data/weddingData';
+import { useContent } from '../../i18n/LanguageContext';
 import useGsap from '../../hooks/useGsap';
 import { gsap } from '../../animations/gsapAnimations';
 import { scrollToSection } from '../../animations/smoothScroll';
@@ -28,6 +28,7 @@ function Name({ person }) {
 
 /** SECTION 02 — Hero. Plays its entrance once the intro has opened (`ready`). */
 export default function HeroSection({ ready, photoHandoff = false }) {
+  const { couple, hero, weddingDate, t } = useContent();
   const ref = useRef(null);
 
   useGsap(
@@ -72,7 +73,7 @@ export default function HeroSection({ ready, photoHandoff = false }) {
           <Monogram className="hero__monogram" size={92} eager />
           <p className="hero__tagline eyebrow">{hero.tagline}</p>
 
-          <h1 id="hero-title" className="hero__names" aria-label={`${couple.groom.fullName} and ${couple.bride.fullName}`}>
+          <h1 id="hero-title" className="hero__names" aria-label={`${couple.groom.fullName} ${t.and} ${couple.bride.fullName}`}>
             <Name person={couple.groom} />
             <span className="hero__amp" aria-hidden="true">&amp;</span>
             <Name person={couple.bride} />
@@ -93,7 +94,7 @@ export default function HeroSection({ ready, photoHandoff = false }) {
                 scrollToSection('celebrations', { offset: -20 });
               }}
             >
-              View the Celebrations
+              {t.viewCelebrations}
             </AnimatedButton>
           </div>
         </div>
@@ -104,7 +105,7 @@ export default function HeroSection({ ready, photoHandoff = false }) {
             className="hero__photo"
             src={hero.photo}
             alt={hero.photoAlt}
-            label="Couple portrait coming soon"
+            label={t.couplePhotoSoon}
             eager
             width={720}
             height={960}
@@ -119,10 +120,10 @@ export default function HeroSection({ ready, photoHandoff = false }) {
         type="button"
         className="hero__scroll"
         onClick={() => scrollToSection('countdown', { offset: -10 })}
-        aria-label="Scroll to the countdown"
+        aria-label={t.scrollToCountdown}
       >
         <span className="hero__scroll-inner">
-          <span className="hero__scroll-text">Scroll</span>
+          <span className="hero__scroll-text">{t.scroll}</span>
           <span className="hero__scroll-line" aria-hidden="true">
             <span />
           </span>

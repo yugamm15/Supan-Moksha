@@ -15,8 +15,8 @@
     <circle cx="100" cy="12" r="2.5"/><circle cx="100" cy="188" r="2.5"/>
     <circle cx="12" cy="100" r="2.5"/><circle cx="188" cy="100" r="2.5"/>
   </g>
-  <text x="70" y="122" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif" font-style="italic" font-size="72" fill="url(#g)">S</text>
-  <text x="100" y="112" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="url(#g)">&amp;</text>
-  <text x="131" y="122" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif" font-style="italic" font-size="72" fill="url(#g)">M</text>
+  <text x="70" y="122" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif" font-style="italic" font-size="72" fill="#C79A45">S</text>
+  <text x="100" y="112" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#C79A45">&amp;</text>
+  <text x="131" y="122" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif" font-style="italic" font-size="72" fill="#C79A45">M</text>
   <path d="M60 145 Q100 160 140 145" fill="none" stroke="url(#g)" stroke-width="1"/>
 </svg>

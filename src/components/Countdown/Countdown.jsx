@@ -3,7 +3,7 @@ import { CalendarHeart, PartyPopper } from 'lucide-react';
 import useCountdown from '../../hooks/useCountdown';
 import useGsap from '../../hooks/useGsap';
 import { gsap } from '../../animations/gsapAnimations';
-import { couple, weddingDate, events } from '../../data/weddingData';
+import { useContent } from '../../i18n/LanguageContext';
 import { downloadIcs } from '../../utils/calendar';
 import AnimatedButton from '../UI/AnimatedButton';
 import { CornerOrnament, Mandala, OrnamentDivider } from '../UI/FloralDecorations';
@@ -11,7 +11,8 @@ import { CornerOrnament, Mandala, OrnamentDivider } from '../UI/FloralDecoration
 const pad = (n) => String(n).padStart(2, '0');
 
 function Unit({ value, label }) {
-  const digits = label === 'Days' ? String(value).padStart(2, '0') : pad(value);
+  const { t } = useContent();
+  const digits = t.num(pad(value));
   return (
     <div className="countdown__unit">
       <div className="countdown__value" aria-hidden="true">
@@ -29,6 +30,7 @@ function Unit({ value, label }) {
 
 /** SECTION 03 — Live countdown to the wedding (Asia/Kolkata). */
 export default function Countdown() {
+  const { couple, weddingDate, events, t } = useContent();
   const { days, hours, minutes, seconds, done } = useCountdown(weddingDate.iso);
   const ref = useRef(null);
 
@@ -48,12 +50,12 @@ export default function Countdown() {
   const main = events[events.length - 1];
   const saveTheDate = () =>
     downloadIcs({
-      title: `Wedding of ${couple.short}`,
+      title: t.calendarTitle(couple.short),
       isoDate: main.isoDate,
       description: [
         `${couple.groom.fullName} & ${couple.bride.fullName}`,
         '',
-        ...events.map((e) => `${e.name} — ${e.date}, ${e.time || 'time TBA'} · ${e.venue?.name || 'venue TBA'}`),
+        ...events.map((e) => `${e.name} — ${e.date}, ${e.time || t.timeTba} · ${e.venue?.name || t.venueTba}`),
       ].join('\n'),
       location: [main.venue?.name, main.venue?.address].filter(Boolean).join(', '),
       filename: 'supan-moksha-wedding.ics',
@@ -69,19 +71,16 @@ export default function Countdown() {
           <CornerOrnament position="bl" />
           <CornerOrnament position="br" />
 
-          <p className="eyebrow eyebrow--light">{done ? 'The Day Is Here' : 'Counting Every Moment'}</p>
+          <p className="eyebrow eyebrow--light">{done ? t.doneEyebrow : t.countdownEyebrow}</p>
           <h2 id="countdown-title" className="countdown__title">
-            {done ? 'Our Forever Has Begun' : 'Until We Say “I Do”'}
+            {done ? t.doneTitle : t.countdownTitle}
           </h2>
           <OrnamentDivider tone="light" />
 
           {done ? (
             <div className="countdown__celebrate" role="status">
               <PartyPopper size={40} strokeWidth={1.1} aria-hidden="true" />
-              <p>
-                {couple.groom.firstName} &amp; {couple.bride.firstName} are celebrating their wedding. Thank you for
-                every blessing, every smile and every bit of love you have sent our way.
-              </p>
+              <p>{t.doneText(couple.groom.firstName, couple.bride.firstName)}</p>
             </div>
           ) : (
             <>
@@ -89,24 +88,24 @@ export default function Countdown() {
                 className="countdown__grid"
                 role="timer"
                 aria-live="off"
-                aria-label={`${days} days, ${hours} hours, ${minutes} minutes and ${seconds} seconds to go`}
+                aria-label={t.timeLeft(days, hours, minutes, seconds)}
               >
-                <Unit value={days} label="Days" />
+                <Unit value={days} label={t.days} />
                 <span className="countdown__sep" aria-hidden="true">·</span>
-                <Unit value={hours} label="Hours" />
+                <Unit value={hours} label={t.hours} />
                 <span className="countdown__sep" aria-hidden="true">·</span>
-                <Unit value={minutes} label="Minutes" />
+                <Unit value={minutes} label={t.minutes} />
                 <span className="countdown__sep" aria-hidden="true">·</span>
-                <Unit value={seconds} label="Seconds" />
+                <Unit value={seconds} label={t.seconds} />
               </div>
               <p className="countdown__note">
-                to {main.name} · <time dateTime={weddingDate.iso}>{weddingDate.display}, {weddingDate.displayTime}</time> IST
+                {t.countdownTo(main.name)}<time dateTime={weddingDate.iso}>{weddingDate.display}, {weddingDate.displayTime}</time>{t.timezone}
               </p>
             </>
           )}
 
           <AnimatedButton variant="light" onClick={saveTheDate} icon={<CalendarHeart size={17} strokeWidth={1.5} />}>
-            Save the Date
+            {t.saveTheDate}
           </AnimatedButton>
         </div>
       </div>

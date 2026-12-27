@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pause, Play, Volume2, VolumeX, Music2 } from 'lucide-react';
-import { music, asset } from '../../data/weddingData';
+import { asset } from '../../data/weddingData';
+import { useContent } from '../../i18n/LanguageContext';
 
 /**
  * Persistent, elegant music player.
@@ -8,6 +9,7 @@ import { music, asset } from '../../data/weddingData';
  * The audio file isn't even downloaded until they press play (preload="none").
  */
 export default function MusicPlayer({ visible }) {
+  const { music, t } = useContent();
   const audio = useRef(null);
   const fade = useRef(0);
   const mixer = useRef(null); // { ctx, gain } once the visitor has pressed play
@@ -82,9 +84,10 @@ export default function MusicPlayer({ visible }) {
       return;
     }
     try {
-      const ready = openMixer();
+      // Safari can take seconds to confirm the mixer is awake, so don't hold the player up for it
+      openMixer()?.catch(() => {});
       setLevel(0);
-      await Promise.all([a.play(), ready]);
+      await a.play();
       setPlaying(true);
       setError(false);
       rampTo(level);
@@ -102,10 +105,10 @@ export default function MusicPlayer({ visible }) {
   if (!music.src) return null;
 
   return (
-    <div className={`player ${visible ? 'is-visible' : ''} ${playing ? 'is-playing' : ''}`} role="region" aria-label="Background music">
+    <div className={`player ${visible ? 'is-visible' : ''} ${playing ? 'is-playing' : ''}`} role="region" aria-label={t.musicRegion}>
       <audio ref={audio} src={asset(music.src)} loop preload="none" onError={() => setError(true)} onEnded={() => setPlaying(false)} />
 
-      <button type="button" className="player__main" onClick={toggle} aria-pressed={playing} aria-label={playing ? 'Pause music' : 'Play music'}>
+      <button type="button" className="player__main" onClick={toggle} aria-pressed={playing} aria-label={playing ? t.pauseMusic : t.playMusic}>
         <span className="player__disc" aria-hidden="true">
           <Music2 size={14} strokeWidth={1.6} />
         </span>
@@ -115,8 +118,8 @@ export default function MusicPlayer({ visible }) {
       </button>
 
       <div className="player__info">
-        <span className="player__title">{error ? 'Music unavailable' : music.title}</span>
-        <span className="player__artist">{error ? 'Please try again' : music.artist}</span>
+        <span className="player__title">{error ? t.musicError : music.title}</span>
+        <span className="player__artist">{error ? t.tryAgain : music.artist}</span>
       </div>
 
       <span className={`player__bars ${playing && !muted ? 'is-active' : ''}`} aria-hidden="true">
@@ -126,13 +129,13 @@ export default function MusicPlayer({ visible }) {
         <i />
       </span>
 
-      <button type="button" className="player__mute" onClick={toggleMute} aria-pressed={muted} aria-label={muted ? 'Unmute music' : 'Mute music'} disabled={!playing}>
+      <button type="button" className="player__mute" onClick={toggleMute} aria-pressed={muted} aria-label={muted ? t.unmute : t.mute} disabled={!playing}>
         {muted ? <VolumeX size={16} strokeWidth={1.6} /> : <Volume2 size={16} strokeWidth={1.6} />}
       </button>
 
       {hint && visible && !playing && (
         <span className="player__hint" aria-hidden="true">
-          Tap to play our song
+          {t.musicHint}
         </span>
       )}
     </div>

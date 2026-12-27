@@ -214,6 +214,14 @@ music = { src: 'music/our-song.mp3', title: 'Song Title', artist: 'Artist', isPl
 
 The current file, `placeholder-ambient.wav`, is a soft generated drone, there only so the player can be tested. The song plays **only after a guest taps play**: nothing autoplays, and the file isn't downloaded until they do. Set `src: null` to hide the player.
 
+### Gujarati version
+
+Guests switch with **ગુજરાતી | English** in the top bar or on the opening doors; their choice is remembered. To send a link that opens in Gujarati, add `?lang=gu` (`https://your-site.com/?lang=gu`).
+
+* All Gujarati names and wording for people, events, venues and the story are in `src/data/gujarati.js`. Buttons and labels in both languages are in `src/i18n/uiText.js`.
+* Gujarati dates, weekdays, times and numerals are generated from `weddingData.js`, so change those only there. Two exceptions are written out by hand in `uiText.js`: the date in the page title, and the "24 — 26 January 2027" line above the celebrations. The lunch time in the Mameru `note` is hand-written too.
+* If you reword something in `weddingData.js`, update its Gujarati as well. Anything without a Gujarati version is shown in English.
+
 ### Copy
 
 Story chapters, the closing message, event descriptions and the footer text are all in the same data file. The story copy is deliberately general: it describes a love-cum-arranged journey without inventing specific events.
