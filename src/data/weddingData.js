@@ -60,12 +60,16 @@ export const monogram = {
 };
 
 export const music = {
-  // Path under /public to an audio file you have permission to publish, e.g. 'music/our-song.mp3'.
-  // While null, the music button is hidden.
+  // The official song, played in Spotify's compact player. To change it, use the id from the
+  // song's Spotify share link: open.spotify.com/track/<id>
+  spotifyId: '6VBhH7CyP56BXjp8VsDFPZ',
+  title: 'Kesariya',
+  artist: 'Arijit Singh',
+  // Opens in a new tab, for guests who only get Spotify's preview (null hides the link)
+  fullSongUrl: 'https://www.youtube.com/watch?v=g6fnFALEseI',
+  // Used only when spotifyId is null: an audio file under /public that you have permission
+  // to publish, e.g. 'music/our-song.mp3'. `volume` applies to this file only.
   src: null,
-  title: '',
-  artist: '',
-  isPlaceholder: true,
   volume: 0.2,
 };
 
