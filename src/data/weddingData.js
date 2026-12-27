@@ -62,9 +62,9 @@ export const monogram = {
 export const music = {
   // Path under /public to an audio file you have permission to publish, e.g. 'music/our-song.mp3'.
   // While null, the music button is hidden.
-  src: null,
-  title: '',
-  artist: '',
+  src: 'music/placeholder-ambient.wav',
+  title: 'Ambient Music',
+  artist: 'Supan & Moksha',
   isPlaceholder: true,
   volume: 0.2,
 };
