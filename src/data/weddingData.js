@@ -63,8 +63,8 @@ export const music = {
   // Path under /public to an audio file you have permission to publish, e.g. 'music/our-song.mp3'.
   // While null, the music button is hidden.
   src: 'music/placeholder-ambient.mp3',
-  title: 'Ambient Music',
-  artist: 'Supan & Moksha',
+  title: 'Kesariya',
+  artist: 'Arijit Singh',
   isPlaceholder: true,
   volume: 0.2,
 };
