@@ -206,15 +206,13 @@ Until a photo is added, each frame shows an elegant labelled placeholder. Never 
 
 ### Music
 
-The song plays through Spotify's official compact player, set in `music` in `weddingData.js`:
+Add an MP3 to `public/music/` (about 128 kbps, ideally under 4 MB) and set:
 
 ```js
-music = { spotifyId: '6VBhH7CyP56BXjp8VsDFPZ', title: 'Kesariya', artist: 'Arijit Singh', fullSongUrl: 'https://…', src: null, volume: 0.2 };
+music = { src: 'music/our-song.mp3', title: 'Song Title', artist: 'Artist', isPlaceholder: false, volume: 0.55 };
 ```
 
-To change it, use the id from the song's Spotify share link (`open.spotify.com/track/<id>`). Nothing loads from Spotify until a guest taps play. Guests who aren't logged in to Spotify may hear only a preview, so `fullSongUrl` links to the official video in a new tab.
-
-To use an audio file instead, set `spotifyId: null`, add an MP3 **you have permission to publish** to `public/music/` (about 128 kbps, under 4 MB) and set `src: 'music/our-song.mp3'`. With both set to `null`, the music button is hidden.
+The current file, `placeholder-ambient.wav`, is a soft generated drone, there only so the player can be tested. The song plays **only after a guest taps play**: nothing autoplays, and the file isn't downloaded until they do. Set `src: null` to hide the player.
 
 ### Gujarati version
 
