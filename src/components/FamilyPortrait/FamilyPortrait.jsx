@@ -7,7 +7,7 @@ import { CornerOrnament } from '../UI/FloralDecorations';
 
 /**
  * A single framed family photograph with the family's name above it.
- * Used for the Mameru family and the Hasmukhlal Ravchandlal Shah family.
+ * Used for the Mameru family and the Hasmukhlal Ravchandbhai Shah family.
  */
 export default function FamilyPortrait({ id, data, tone = 'ivory' }) {
   const ref = useRef(null);

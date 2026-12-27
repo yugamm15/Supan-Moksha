@@ -60,13 +60,13 @@ export const monogram = {
 };
 
 export const music = {
-  // TEMPORARY — a soft generated ambient loop. Replace with your chosen song
-  // (MP3 recommended, ~128 kbps) and update the title/artist.
-  src: 'music/placeholder-ambient.wav',
-  title: 'Ambient Placeholder',
-  artist: 'Replace with your song',
+  // Path under /public to an audio file you have permission to publish, e.g. 'music/our-song.mp3'.
+  // While null, the music button is hidden.
+  src: null,
+  title: '',
+  artist: '',
   isPlaceholder: true,
-  volume: 0.55,
+  volume: 0.2,
 };
 
 export const intro = {
@@ -121,21 +121,19 @@ export const families = {
     'With joy in our hearts and the blessings of our elders, our families request the pleasure of your company at the wedding celebrations of',
   groom: {
     role: 'The Groom',
-    name: 'Supan BhaveshKumar Shah',
+    name: 'Supan',
     relation: 'Son of',
     parents: [
-      { label: 'Mother', name: 'MinalBen BhaveshKumar Shah' },
-      { label: 'Father', name: 'BhaveshKumar Hasmukhlal Shah' },
+      { label: '', name: 'Minalben BhaveshKumar Hasmukhlal Shah' },
     ],
-    familyName: 'Hasmukhlal Ravchandlal Shah Family',
+    familyName: 'Hasmukhlal Ravchandbhai Shah Family',
   },
   bride: {
     role: 'The Bride',
-    name: 'Moksha NaishadBhai Shah',
+    name: 'Moksha',
     relation: 'Daughter of',
     parents: [
-      { label: 'Mother', name: 'AnitaBen NaishadBhai Shah' },
-      { label: 'Father', name: 'NaishadBhai IndravadanBhai Shah' },
+      { label: '', name: 'AnitaBen NaishadBhai IndravadanBhai Shah' },
     ],
     familyName: 'IndravadanBhai FulchandBhai Shah Family',
   },
@@ -153,8 +151,8 @@ export const families = {
  */
 export const venues = {
   savvy: {
-    name: 'Savvy Swaraj Pragati',
-    address: 'Ahmedabad',
+    name: 'E-903, Savvy Swaraj Pragati',
+    address: 'Near Godhrej Garden City, Jagatpur, Ahmedabad',
     mapsUrl: 'https://maps.app.goo.gl/bGchSRq9N135qQ2Q9',
     // The shared link is a dropped pin: directions go to its exact coordinates
     directionsTo: '23.107247,72.549723',
@@ -276,7 +274,7 @@ export const events = [
     dayPart: 'Morning',
     time: '10:15 AM',
     description: 'With music, dance and the blessings of elders, the groom’s procession sets out for the wedding.',
-    route: { from: 'Savvy Swaraj Pragati', to: 'The Acropolis Mall, Thaltej, Ahmedabad' },
+    route: { from: 'E-903, Savvy Swaraj Pragati', to: 'The Acropolis Mall, Thaltej, Ahmedabad' },
     note: null,
     dressCode: null,
     photo: null,
@@ -362,7 +360,7 @@ export const mameru = {
 
 export const groomFamily = {
   eyebrow: 'Our Family',
-  familyName: 'Hasmukhlal Ravchandlal Shah Family',
+  familyName: 'Hasmukhlal Ravchandbhai Shah Family',
   lead: null,
   photo: 'images/gallery/hr-shah-family.jpg',
   position: '50% 50%',

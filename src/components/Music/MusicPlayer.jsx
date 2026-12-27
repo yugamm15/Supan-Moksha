@@ -10,6 +10,7 @@ import { music, asset } from '../../data/weddingData';
 export default function MusicPlayer({ visible }) {
   const audio = useRef(null);
   const fade = useRef(0);
+  const mixer = useRef(null); // { ctx, gain } once the visitor has pressed play
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
   const [error, setError] = useState(false);
@@ -23,19 +24,53 @@ export default function MusicPlayer({ visible }) {
 
   useEffect(() => () => cancelAnimationFrame(fade.current), []);
 
+  // iPhones and iPads ignore <audio>.volume, so loudness is set on a Web Audio gain
+  // node instead. Must first be called from a tap, or the browser keeps it silent.
+  const openMixer = () => {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!mixer.current && AC) {
+      const ctx = new AC();
+      const gain = ctx.createGain();
+      gain.gain.value = 0;
+      ctx.createMediaElementSource(audio.current).connect(gain).connect(ctx.destination);
+      audio.current.volume = 1;
+      mixer.current = { ctx, gain };
+    }
+    return mixer.current?.ctx.resume();
+  };
+  const getLevel = () => (mixer.current ? mixer.current.gain.gain.value : audio.current.volume);
+  const setLevel = (v) => {
+    if (mixer.current) mixer.current.gain.gain.value = v;
+    else audio.current.volume = v;
+  };
+
   const rampTo = (target, done) => {
-    const a = audio.current;
     cancelAnimationFrame(fade.current);
-    const start = a.volume;
+    const start = getLevel();
     const t0 = performance.now();
     const step = (now) => {
       const p = Math.min(1, (now - t0) / 900);
-      a.volume = start + (target - start) * p;
+      setLevel(start + (target - start) * p);
       if (p < 1) fade.current = requestAnimationFrame(step);
       else done?.();
     };
     fade.current = requestAnimationFrame(step);
   };
+
+  // Editing `volume` in weddingData.js is heard straight away, even mid-song
+  const level = Math.min(1, Math.max(0, music.volume ?? 0.6));
+  useEffect(() => {
+    if (playing) rampTo(level);
+  }, [level]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Phones suspend the mixer when the guest switches apps; wake it on return
+  useEffect(() => {
+    const wake = () => {
+      if (!document.hidden && playing) mixer.current?.ctx.resume().catch(() => {});
+    };
+    document.addEventListener('visibilitychange', wake);
+    return () => document.removeEventListener('visibilitychange', wake);
+  }, [playing]);
 
   const toggle = async () => {
     const a = audio.current;
@@ -47,11 +82,12 @@ export default function MusicPlayer({ visible }) {
       return;
     }
     try {
-      a.volume = 0;
-      await a.play();
+      const ready = openMixer();
+      setLevel(0);
+      await Promise.all([a.play(), ready]);
       setPlaying(true);
       setError(false);
-      rampTo(music.volume ?? 0.6);
+      rampTo(level);
     } catch {
       setError(true);
     }
