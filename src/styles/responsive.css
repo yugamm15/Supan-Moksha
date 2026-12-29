@@ -55,10 +55,6 @@
     width: min(340px, 72vw);
     margin-top: 20px;
   }
-  .hero__amp {
-    align-self: center;
-    margin-left: 0;
-  }
   .hero__mandala {
     right: auto;
     left: 50%;
@@ -593,10 +589,6 @@
     align-self: start;
     width: min(230px, 60vh);
     margin-top: 12px;
-  }
-  .hero__amp {
-    align-self: flex-start;
-    margin-left: 1.1em;
   }
   .hero__scroll {
     display: none;

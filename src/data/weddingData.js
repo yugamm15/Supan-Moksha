@@ -79,8 +79,8 @@ export const hero = {
   tagline: 'Two Hearts. One Beautiful Forever.',
   invitation: 'Together with our families, we invite you to celebrate our wedding.',
   // Main couple portrait. Leave null to show an elegant placeholder frame.
-  photo: 'images/supan-moksha-logo-1054.jpg', // the couple's illustrated logo
-  photoAlt: 'Illustration of Supan and Moksha sitting on their initials, the green M and the pink स',
+  photo: 'images/gallery/couple-courtyard.jpg',
+  photoAlt: 'Supan and Moksha standing close together in a marble courtyard',
 };
 
 export const story = {
@@ -110,8 +110,8 @@ export const story = {
   ],
   // Couple photographs for the story section (null = placeholder frame).
   photos: [
-    { src: 'images/gallery/supan-moksha-5-web.jpg', alt: 'Supan and Moksha walking hand in hand under a big tree', caption: 'Couple portrait', position: '50% 80%' },
-    { src: 'images/gallery/supan-moksha-4.jpg', alt: 'Supan and Moksha holding hands on the lawn', caption: 'A candid moment', position: '50% 55%' },
+    { src: 'images/gallery/couple-lake.jpg', alt: 'Supan looking at a smiling Moksha, with a lake and hills behind them', caption: 'Couple portrait', position: '50% 100%' },
+    { src: 'images/gallery/couple-teal.jpg', alt: 'Supan and Moksha laughing together, Moksha in a teal outfit', caption: 'A candid moment', position: '50% 30%' },
   ],
 };
 
@@ -316,7 +316,7 @@ export const gallery = [
   { src: 'images/gallery/groom-supan.jpg', alt: 'Supan in a printed kurta, adjusting his watch', category: 'groom', shape: 'tall', position: '55% 72%' },
   { src: 'images/gallery/supan-moksha-2.jpg', alt: 'Moksha resting her head on Supan', category: 'couple', shape: 'tall', position: '50% 62%' },
   { src: 'images/gallery/bride-family.jpg', alt: 'Moksha with her family', category: 'family', shape: 'tall', position: '50% 58%' },
-  { src: 'images/gallery/supan-moksha-3.jpg', alt: 'Supan and Moksha sitting together under a tree', category: 'couple', shape: 'tall', position: '50% 62%' },
+  { src: 'images/gallery/couple-celebration.jpg', alt: 'Supan and Moksha hand in hand beneath hanging flower garlands', category: 'couple', shape: 'tall', position: '48% 50%' },
   { src: 'images/gallery/groom-family.jpg', alt: 'Supan with his family', category: 'family', shape: 'wide', position: '50% 55%' },
 ];
 

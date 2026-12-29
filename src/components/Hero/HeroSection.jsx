@@ -9,19 +9,13 @@ import PhotoFrame from '../UI/PhotoFrame';
 import AnimatedButton from '../UI/AnimatedButton';
 import { FloatingPetals, FloralSprig, Mandala, OrnamentDivider } from '../UI/FloralDecorations';
 
-/** Editorial name: a grand first name with the family names set in spaced small caps beneath. */
+/** Editorial name: the first name only, set large. */
 function Name({ person }) {
-  const rest = person.fullName.replace(person.firstName, '').trim();
   return (
     <span className="hero__name" aria-hidden="true">
       <span className="line">
         <span className="line__inner hero__first">{person.firstName}</span>
       </span>
-      {rest && (
-        <span className="line">
-          <span className="line__inner hero__rest">{rest}</span>
-        </span>
-      )}
     </span>
   );
 }
@@ -73,7 +67,7 @@ export default function HeroSection({ ready, photoHandoff = false }) {
           <Monogram className="hero__monogram" size={92} eager />
           <p className="hero__tagline eyebrow">{hero.tagline}</p>
 
-          <h1 id="hero-title" className="hero__names" aria-label={`${couple.groom.fullName} ${t.and} ${couple.bride.fullName}`}>
+          <h1 id="hero-title" className="hero__names" aria-label={`${couple.groom.firstName} ${t.and} ${couple.bride.firstName}`}>
             <Name person={couple.groom} />
             <span className="hero__amp" aria-hidden="true">&amp;</span>
             <Name person={couple.bride} />

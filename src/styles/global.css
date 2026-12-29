@@ -744,7 +744,7 @@ h4 {
   color: var(--gold-ink);
 }
 
-/* the couple's logo in an arch — same shape and crop as the hero photo, so it can fly into it */
+/* the couple's logo in an arch — same shape as the hero photo, so it can fly into it */
 .palace__logo-wrap {
   position: relative;
   height: min(46svh, 520px);
@@ -1158,6 +1158,8 @@ h4 {
 .hero__names {
   display: flex;
   flex-direction: column;
+  align-items: center; /* both names and the & share one centre line */
+  width: fit-content;
   gap: 0;
   font-size: clamp(3.1rem, 1.6rem + 4.2vw, 5.6rem);
   font-weight: 300;
@@ -1187,8 +1189,7 @@ h4 {
 }
 .hero__amp {
   display: inline-block;
-  align-self: flex-start;
-  margin: 0.08em 0 0.06em 1.1em;
+  margin: 0.08em 0 0.06em;
   font-style: italic;
   font-size: 0.7em;
   line-height: 0.9;
@@ -1230,8 +1231,7 @@ h4 {
   box-shadow: var(--shadow-3);
 }
 .hero__photo img {
-  /* keep the couple and the lotus in frame; the logo's parchment fills the arch top */
-  object-position: 50% 62%;
+  object-position: 50% 0%; /* keep the space above their heads under the arch */
 }
 .hero__arch-border {
   position: absolute;
@@ -1463,7 +1463,7 @@ h4 {
 }
 .story__photo--a {
   width: 80%;
-  margin-left: auto; /* arch on the right, so the candid photo overlaps the open lawn, not the couple */
+  margin-left: auto; /* arch on the right, so the candid photo overlaps its lower corner, not the faces */
   aspect-ratio: 3 / 4;
   border-radius: 200px 200px 8px 8px;
   box-shadow: var(--shadow-2);

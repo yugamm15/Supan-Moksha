@@ -189,7 +189,8 @@ export default function InvitationIntro({ onOpen, onDone }) {
           .timeline({
             onComplete: () => {
               gsap.set(heroPhoto, { autoAlpha: 1 });
-              gsap.to(el, { autoAlpha: 0, duration: 0.25, onComplete: onDone });
+              // the logo has landed: dissolve it into the couple's photo
+              gsap.to(el, { autoAlpha: 0, duration: 0.9, ease: 'power1.inOut', onComplete: onDone });
             },
           })
           .to(q('.palace__reveal > :not(.palace__logo-wrap)'), { y: -20, autoAlpha: 0, duration: 0.6, stagger: 0.04, ease: 'power2.in' }, 0)
